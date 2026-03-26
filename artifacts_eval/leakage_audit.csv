@@ -1,0 +1,10 @@
+artifact_dir,dataset,target_col,feature_count,suspicious_feature_count,suspicious_features,leak_risk
+cicids2017_os,cicids2017, Label,78,0,,NO
+cicids2017_os_binary,cicids2017, Label_binary,78,0,,NO
+kdd_cup_99_os,kdd_cup_99,Attack Type,41,0,,NO
+kdd_cup_99_os_binary,kdd_cup_99,Attack Type_binary,41,0,,NO
+nsl_kdd_os,nsl_kdd,attack,41,0,,NO
+nsl_kdd_os_binary,nsl_kdd,attack_binary,41,0,,NO
+unsw_nb15_binary_bal5000,unsw_nb15,label,202,0,,NO
+unsw_nb15_multiclass_os,unsw_nb15,attack_cat,202,0,,NO
+unsw_nb15_multiclass_os_binary,unsw_nb15,attack_cat_binary,202,0,,NO

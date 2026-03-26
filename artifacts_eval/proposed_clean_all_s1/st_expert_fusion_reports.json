@@ -1,0 +1,2003 @@
+{
+  "rows": [
+    {
+      "dataset": "nsl_kdd_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9942196531791907,
+          "recall": 0.9942196531791907,
+          "f1-score": 0.9942196531791907,
+          "support": 519.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.9935275080906149,
+          "f1-score": 0.9967532467532467,
+          "support": 309.0
+        },
+        "2": {
+          "precision": 0.9712643678160919,
+          "recall": 0.9825581395348837,
+          "f1-score": 0.976878612716763,
+          "support": 172.0
+        },
+        "accuracy": 0.992,
+        "macro avg": {
+          "precision": 0.9884946736650942,
+          "recall": 0.9901017669348965,
+          "f1-score": 0.9892838375497335,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9920574712643678,
+          "recall": 0.992,
+          "f1-score": 0.9920198746340365,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          516,
+          0,
+          3
+        ],
+        [
+          0,
+          307,
+          2
+        ],
+        [
+          3,
+          0,
+          169
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl_kdd_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9942196531791907,
+          "recall": 0.9942196531791907,
+          "f1-score": 0.9942196531791907,
+          "support": 519.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.9935275080906149,
+          "f1-score": 0.9967532467532467,
+          "support": 309.0
+        },
+        "2": {
+          "precision": 0.9712643678160919,
+          "recall": 0.9825581395348837,
+          "f1-score": 0.976878612716763,
+          "support": 172.0
+        },
+        "accuracy": 0.992,
+        "macro avg": {
+          "precision": 0.9884946736650942,
+          "recall": 0.9901017669348965,
+          "f1-score": 0.9892838375497335,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9920574712643678,
+          "recall": 0.992,
+          "f1-score": 0.9920198746340365,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          516,
+          0,
+          3
+        ],
+        [
+          0,
+          307,
+          2
+        ],
+        [
+          3,
+          0,
+          169
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl_kdd_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.9721115537848606,
+          "recall": 0.9402697495183044,
+          "f1-score": 0.9559255631733594,
+          "support": 519.0
+        },
+        "1": {
+          "precision": 0.9871794871794872,
+          "recall": 0.9967637540453075,
+          "f1-score": 0.9919484702093397,
+          "support": 309.0
+        },
+        "2": {
+          "precision": 0.8440860215053764,
+          "recall": 0.9127906976744186,
+          "f1-score": 0.8770949720670391,
+          "support": 172.0
+        },
+        "accuracy": 0.953,
+        "macro avg": {
+          "precision": 0.9344590208232414,
+          "recall": 0.9499414004126768,
+          "f1-score": 0.9416563351499128,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9547471536517289,
+          "recall": 0.953,
+          "f1-score": 0.9534977797771903,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          488,
+          3,
+          28
+        ],
+        [
+          0,
+          308,
+          1
+        ],
+        [
+          14,
+          1,
+          157
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl_kdd_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.47000000000000003
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9921875,
+          "recall": 0.9788053949903661,
+          "f1-score": 0.98545101842871,
+          "support": 519.0
+        },
+        "1": {
+          "precision": 0.9774590163934426,
+          "recall": 0.9916839916839917,
+          "f1-score": 0.9845201238390093,
+          "support": 481.0
+        },
+        "accuracy": 0.985,
+        "macro avg": {
+          "precision": 0.9848232581967213,
+          "recall": 0.9852446933371789,
+          "f1-score": 0.9849855711338596,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9851030993852459,
+          "recall": 0.985,
+          "f1-score": 0.985003258131064,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          508,
+          11
+        ],
+        [
+          4,
+          477
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl_kdd_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9921722113502935,
+          "recall": 0.976878612716763,
+          "f1-score": 0.9844660194174757,
+          "support": 519.0
+        },
+        "1": {
+          "precision": 0.9754601226993865,
+          "recall": 0.9916839916839917,
+          "f1-score": 0.9835051546391752,
+          "support": 481.0
+        },
+        "accuracy": 0.984,
+        "macro avg": {
+          "precision": 0.98381616702484,
+          "recall": 0.9842813022003774,
+          "f1-score": 0.9839855870283254,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9841336967092073,
+          "recall": 0.984,
+          "f1-score": 0.9840038434591131,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          507,
+          12
+        ],
+        [
+          4,
+          477
+        ]
+      ]
+    },
+    {
+      "dataset": "nsl_kdd_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.9318600368324125,
+          "recall": 0.9749518304431599,
+          "f1-score": 0.9529190207156308,
+          "support": 519.0
+        },
+        "1": {
+          "precision": 0.9715536105032823,
+          "recall": 0.9230769230769231,
+          "f1-score": 0.9466950959488273,
+          "support": 481.0
+        },
+        "accuracy": 0.95,
+        "macro avg": {
+          "precision": 0.9517068236678474,
+          "recall": 0.9490143767600415,
+          "f1-score": 0.9498070583322291,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9509526457681009,
+          "recall": 0.95,
+          "f1-score": 0.9499253129027984,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          506,
+          13
+        ],
+        [
+          37,
+          444
+        ]
+      ]
+    },
+    {
+      "dataset": "kdd_cup_99_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9987261146496815,
+          "recall": 1.0,
+          "f1-score": 0.9993626513702996,
+          "support": 784.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.9948717948717949,
+          "f1-score": 0.9974293059125964,
+          "support": 195.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 11.0
+        },
+        "accuracy": 0.998,
+        "macro avg": {
+          "precision": 0.9330785562632695,
+          "recall": 0.973974358974359,
+          "f1-score": 0.9460250581232458,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9983346072186837,
+          "recall": 0.998,
+          "f1-score": 0.9980656999939379,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          784,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          194,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "kdd_cup_99_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9987261146496815,
+          "recall": 1.0,
+          "f1-score": 0.9993626513702996,
+          "support": 784.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 195.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.875,
+          "f1-score": 0.9333333333333333,
+          "support": 8.0
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 11.0
+        },
+        "accuracy": 0.999,
+        "macro avg": {
+          "precision": 0.9997452229299363,
+          "recall": 0.975,
+          "f1-score": 0.9865391969407267,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9990012738853503,
+          "recall": 0.999,
+          "f1-score": 0.9989669853409815,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          784,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          195,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          7,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          11
+        ]
+      ]
+    },
+    {
+      "dataset": "kdd_cup_99_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.9974522292993631,
+          "recall": 0.9987244897959183,
+          "f1-score": 0.9980879541108987,
+          "support": 784.0
+        },
+        "1": {
+          "precision": 0.9947368421052631,
+          "recall": 0.9692307692307692,
+          "f1-score": 0.9818181818181818,
+          "support": 195.0
+        },
+        "2": {
+          "precision": 0.6666666666666666,
+          "recall": 0.75,
+          "f1-score": 0.7058823529411765,
+          "support": 8.0
+        },
+        "3": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "4": {
+          "precision": 0.7692307692307693,
+          "recall": 0.9090909090909091,
+          "f1-score": 0.8333333333333334,
+          "support": 11.0
+        },
+        "accuracy": 0.99,
+        "macro avg": {
+          "precision": 0.8189506347937459,
+          "recall": 0.9254092336235192,
+          "f1-score": 0.8638243644407181,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9911044371094321,
+          "recall": 0.99,
+          "f1-score": 0.9903692269676861,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          783,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          0,
+          189,
+          2,
+          1,
+          3
+        ],
+        [
+          2,
+          0,
+          6,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          0,
+          10
+        ]
+      ]
+    },
+    {
+      "dataset": "kdd_cup_99_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 195.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 805.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          195,
+          0
+        ],
+        [
+          0,
+          805
+        ]
+      ]
+    },
+    {
+      "dataset": "kdd_cup_99_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 195.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 805.0
+        },
+        "accuracy": 1.0,
+        "macro avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          195,
+          0
+        ],
+        [
+          0,
+          805
+        ]
+      ]
+    },
+    {
+      "dataset": "kdd_cup_99_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.9845360824742269,
+          "recall": 0.9794871794871794,
+          "f1-score": 0.9820051413881749,
+          "support": 195.0
+        },
+        "1": {
+          "precision": 0.9950372208436724,
+          "recall": 0.9962732919254659,
+          "f1-score": 0.9956548727498448,
+          "support": 805.0
+        },
+        "accuracy": 0.993,
+        "macro avg": {
+          "precision": 0.9897866516589496,
+          "recall": 0.9878802357063227,
+          "f1-score": 0.9888300070690098,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9929894988616306,
+          "recall": 0.993,
+          "f1-score": 0.9929931751343191,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          191,
+          4
+        ],
+        [
+          3,
+          802
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids2017_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 0.9937007874015747,
+          "f1-score": 0.9968404423380727,
+          "support": 635.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "2": {
+          "precision": 0.991044776119403,
+          "recall": 1.0,
+          "f1-score": 0.9955022488755623,
+          "support": 332.0
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "5": {
+          "precision": 0.6666666666666666,
+          "recall": 1.0,
+          "f1-score": 0.8,
+          "support": 2.0
+        },
+        "accuracy": 0.996,
+        "macro avg": {
+          "precision": 0.9429519071310116,
+          "recall": 0.9989501312335958,
+          "f1-score": 0.9653904485356057,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9963601990049752,
+          "recall": 0.996,
+          "f1-score": 0.9961004275113627,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          631,
+          0,
+          3,
+          0,
+          0,
+          1
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          332,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids2017_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9968602825745683,
+          "recall": 1.0,
+          "f1-score": 0.9984276729559748,
+          "support": 635.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 15.0
+        },
+        "2": {
+          "precision": 1.0,
+          "recall": 0.9939759036144579,
+          "f1-score": 0.9969788519637462,
+          "support": 332.0
+        },
+        "3": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "4": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 8.0
+        },
+        "5": {
+          "precision": 1.0,
+          "recall": 1.0,
+          "f1-score": 1.0,
+          "support": 2.0
+        },
+        "accuracy": 0.998,
+        "macro avg": {
+          "precision": 0.999476713762428,
+          "recall": 0.998995983935743,
+          "f1-score": 0.9992344208199535,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9980062794348509,
+          "recall": 0.998,
+          "f1-score": 0.9979985511790078,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          635,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          330,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids2017_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.9901639344262295,
+          "recall": 0.9511811023622048,
+          "f1-score": 0.970281124497992,
+          "support": 635.0
+        },
+        "1": {
+          "precision": 0.6666666666666666,
+          "recall": 0.8,
+          "f1-score": 0.7272727272727273,
+          "support": 15.0
+        },
+        "2": {
+          "precision": 0.9643916913946587,
+          "recall": 0.9789156626506024,
+          "f1-score": 0.9715994020926756,
+          "support": 332.0
+        },
+        "3": {
+          "precision": 0.8888888888888888,
+          "recall": 1.0,
+          "f1-score": 0.9411764705882353,
+          "support": 8.0
+        },
+        "4": {
+          "precision": 0.36363636363636365,
+          "recall": 1.0,
+          "f1-score": 0.5333333333333333,
+          "support": 8.0
+        },
+        "5": {
+          "precision": 0.5,
+          "recall": 1.0,
+          "f1-score": 0.6666666666666666,
+          "support": 2.0
+        },
+        "accuracy": 0.959,
+        "macro avg": {
+          "precision": 0.7289579241688013,
+          "recall": 0.9550161275021346,
+          "f1-score": 0.8017216207419384,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9699523419238844,
+          "recall": 0.959,
+          "f1-score": 0.9627380182247899,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          604,
+          2,
+          12,
+          1,
+          14,
+          2
+        ],
+        [
+          3,
+          12,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          4,
+          325,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          8,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          0,
+          2
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids2017_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.54
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9984276729559748,
+          "recall": 1.0,
+          "f1-score": 0.999213217938631,
+          "support": 635.0
+        },
+        "1": {
+          "precision": 1.0,
+          "recall": 0.9972602739726028,
+          "f1-score": 0.9986282578875172,
+          "support": 365.0
+        },
+        "accuracy": 0.999,
+        "macro avg": {
+          "precision": 0.9992138364779874,
+          "recall": 0.9986301369863013,
+          "f1-score": 0.9989207379130741,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.999001572327044,
+          "recall": 0.999,
+          "f1-score": 0.9989997075199745,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          635,
+          0
+        ],
+        [
+          1,
+          364
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids2017_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.998422712933754,
+          "recall": 0.9968503937007874,
+          "f1-score": 0.9976359338061466,
+          "support": 635.0
+        },
+        "1": {
+          "precision": 0.994535519125683,
+          "recall": 0.9972602739726028,
+          "f1-score": 0.9958960328317373,
+          "support": 365.0
+        },
+        "accuracy": 0.997,
+        "macro avg": {
+          "precision": 0.9964791160297185,
+          "recall": 0.9970553338366951,
+          "f1-score": 0.996765983318942,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9970038871938082,
+          "recall": 0.997,
+          "f1-score": 0.9970008699504872,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          633,
+          2
+        ],
+        [
+          1,
+          364
+        ]
+      ]
+    },
+    {
+      "dataset": "cicids2017_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.9808,
+          "recall": 0.9653543307086614,
+          "f1-score": 0.973015873015873,
+          "support": 635.0
+        },
+        "1": {
+          "precision": 0.9413333333333334,
+          "recall": 0.9671232876712329,
+          "f1-score": 0.9540540540540541,
+          "support": 365.0
+        },
+        "accuracy": 0.966,
+        "macro avg": {
+          "precision": 0.9610666666666667,
+          "recall": 0.9662388091899472,
+          "f1-score": 0.9635349635349635,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9663946666666667,
+          "recall": 0.966,
+          "f1-score": 0.966094809094809,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          613,
+          22
+        ],
+        [
+          12,
+          353
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_multiclass_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.8963730569948186,
+          "recall": 0.7899543378995434,
+          "f1-score": 0.8398058252427184,
+          "support": 219.0
+        },
+        "1": {
+          "precision": 0.16393442622950818,
+          "recall": 0.43478260869565216,
+          "f1-score": 0.23809523809523808,
+          "support": 23.0
+        },
+        "2": {
+          "precision": 0.14285714285714285,
+          "recall": 0.2608695652173913,
+          "f1-score": 0.18461538461538463,
+          "support": 23.0
+        },
+        "3": {
+          "precision": 0.1694915254237288,
+          "recall": 0.2,
+          "f1-score": 0.1834862385321101,
+          "support": 50.0
+        },
+        "4": {
+          "precision": 0.7707317073170732,
+          "recall": 0.6752136752136753,
+          "f1-score": 0.7198177676537585,
+          "support": 234.0
+        },
+        "5": {
+          "precision": 0.9778481012658228,
+          "recall": 0.9507692307692308,
+          "f1-score": 0.9641185647425897,
+          "support": 325.0
+        },
+        "6": {
+          "precision": 0.9538461538461539,
+          "recall": 0.8157894736842105,
+          "f1-score": 0.8794326241134752,
+          "support": 76.0
+        },
+        "7": {
+          "precision": 0.6964285714285714,
+          "recall": 0.8666666666666667,
+          "f1-score": 0.7722772277227723,
+          "support": 45.0
+        },
+        "8": {
+          "precision": 1.0,
+          "recall": 0.6,
+          "f1-score": 0.75,
+          "support": 5.0
+        },
+        "accuracy": 0.77,
+        "macro avg": {
+          "precision": 0.6412789650403133,
+          "recall": 0.6215606175718188,
+          "f1-score": 0.6146276523020053,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.8188199276722257,
+          "recall": 0.77,
+          "f1-score": 0.7899293778295752,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          173,
+          19,
+          8,
+          13,
+          4,
+          0,
+          0,
+          2,
+          0
+        ],
+        [
+          0,
+          10,
+          6,
+          7,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          5,
+          6,
+          6,
+          1,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          6,
+          8,
+          10,
+          16,
+          3,
+          1,
+          4,
+          0
+        ],
+        [
+          6,
+          21,
+          14,
+          21,
+          158,
+          3,
+          2,
+          9,
+          0
+        ],
+        [
+          2,
+          0,
+          0,
+          0,
+          13,
+          309,
+          0,
+          1,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          1,
+          11,
+          0,
+          62,
+          1,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          39,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          1,
+          1,
+          0,
+          0,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_multiclass_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise"
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.8969072164948454,
+          "recall": 0.7945205479452054,
+          "f1-score": 0.8426150121065376,
+          "support": 219.0
+        },
+        "1": {
+          "precision": 0.1956521739130435,
+          "recall": 0.391304347826087,
+          "f1-score": 0.2608695652173913,
+          "support": 23.0
+        },
+        "2": {
+          "precision": 0.15584415584415584,
+          "recall": 0.5217391304347826,
+          "f1-score": 0.24,
+          "support": 23.0
+        },
+        "3": {
+          "precision": 0.2682926829268293,
+          "recall": 0.22,
+          "f1-score": 0.24175824175824176,
+          "support": 50.0
+        },
+        "4": {
+          "precision": 0.7799043062200957,
+          "recall": 0.6965811965811965,
+          "f1-score": 0.7358916478555305,
+          "support": 234.0
+        },
+        "5": {
+          "precision": 0.9779179810725552,
+          "recall": 0.9538461538461539,
+          "f1-score": 0.9657320872274143,
+          "support": 325.0
+        },
+        "6": {
+          "precision": 0.9538461538461539,
+          "recall": 0.8157894736842105,
+          "f1-score": 0.8794326241134752,
+          "support": 76.0
+        },
+        "7": {
+          "precision": 0.7727272727272727,
+          "recall": 0.7555555555555555,
+          "f1-score": 0.7640449438202247,
+          "support": 45.0
+        },
+        "8": {
+          "precision": 0.5714285714285714,
+          "recall": 0.8,
+          "f1-score": 0.6666666666666666,
+          "support": 5.0
+        },
+        "accuracy": 0.779,
+        "macro avg": {
+          "precision": 0.6191689460526136,
+          "recall": 0.6610373784303545,
+          "f1-score": 0.6218900876406092,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.8283648594693889,
+          "recall": 0.779,
+          "f1-score": 0.7987544089242151,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          174,
+          13,
+          21,
+          6,
+          4,
+          0,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          9,
+          11,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          3,
+          3,
+          12,
+          4,
+          0,
+          1,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          3,
+          12,
+          11,
+          15,
+          3,
+          1,
+          3,
+          1
+        ],
+        [
+          6,
+          18,
+          20,
+          15,
+          163,
+          3,
+          2,
+          5,
+          2
+        ],
+        [
+          2,
+          0,
+          1,
+          1,
+          11,
+          310,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          0,
+          0,
+          12,
+          0,
+          62,
+          1,
+          0
+        ],
+        [
+          7,
+          0,
+          0,
+          1,
+          3,
+          0,
+          0,
+          34,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0,
+          0,
+          4
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_multiclass_os",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.7041420118343196,
+          "recall": 0.54337899543379,
+          "f1-score": 0.6134020618556701,
+          "support": 219.0
+        },
+        "1": {
+          "precision": 0.13333333333333333,
+          "recall": 0.2608695652173913,
+          "f1-score": 0.17647058823529413,
+          "support": 23.0
+        },
+        "2": {
+          "precision": 0.10416666666666667,
+          "recall": 0.21739130434782608,
+          "f1-score": 0.14084507042253522,
+          "support": 23.0
+        },
+        "3": {
+          "precision": 0.12162162162162163,
+          "recall": 0.18,
+          "f1-score": 0.14516129032258066,
+          "support": 50.0
+        },
+        "4": {
+          "precision": 0.74375,
+          "recall": 0.5085470085470085,
+          "f1-score": 0.6040609137055838,
+          "support": 234.0
+        },
+        "5": {
+          "precision": 0.9839228295819936,
+          "recall": 0.9415384615384615,
+          "f1-score": 0.9622641509433962,
+          "support": 325.0
+        },
+        "6": {
+          "precision": 0.5147058823529411,
+          "recall": 0.4605263157894737,
+          "f1-score": 0.4861111111111111,
+          "support": 76.0
+        },
+        "7": {
+          "precision": 0.3020833333333333,
+          "recall": 0.6444444444444445,
+          "f1-score": 0.41134751773049644,
+          "support": 45.0
+        },
+        "8": {
+          "precision": 0.10344827586206896,
+          "recall": 0.6,
+          "f1-score": 0.17647058823529413,
+          "support": 5.0
+        },
+        "accuracy": 0.631,
+        "macro avg": {
+          "precision": 0.41235266162069756,
+          "recall": 0.48407734392426616,
+          "f1-score": 0.4129036991735513,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.7127917397250788,
+          "recall": 0.631,
+          "f1-score": 0.6593149147588546,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          119,
+          13,
+          8,
+          15,
+          10,
+          0,
+          17,
+          32,
+          5
+        ],
+        [
+          1,
+          6,
+          9,
+          6,
+          1,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          4,
+          5,
+          7,
+          2,
+          0,
+          1,
+          0,
+          0
+        ],
+        [
+          5,
+          4,
+          10,
+          9,
+          14,
+          1,
+          2,
+          3,
+          2
+        ],
+        [
+          14,
+          18,
+          15,
+          34,
+          119,
+          2,
+          5,
+          15,
+          12
+        ],
+        [
+          4,
+          0,
+          0,
+          1,
+          9,
+          306,
+          1,
+          4,
+          0
+        ],
+        [
+          13,
+          0,
+          1,
+          2,
+          3,
+          2,
+          35,
+          13,
+          7
+        ],
+        [
+          9,
+          0,
+          0,
+          0,
+          1,
+          0,
+          6,
+          29,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          1,
+          0,
+          3
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_multiclass_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9310344827586207,
+          "recall": 0.7397260273972602,
+          "f1-score": 0.8244274809160306,
+          "support": 219.0
+        },
+        "1": {
+          "precision": 0.9309927360774818,
+          "recall": 0.9846350832266325,
+          "f1-score": 0.9570628500311139,
+          "support": 781.0
+        },
+        "accuracy": 0.931,
+        "macro avg": {
+          "precision": 0.9310136094180512,
+          "recall": 0.8621805553119464,
+          "f1-score": 0.8907451654735723,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9310018786006511,
+          "recall": 0.931,
+          "f1-score": 0.9280157041949108,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          162,
+          57
+        ],
+        [
+          12,
+          769
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_multiclass_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 0.9622641509433962,
+          "recall": 0.6986301369863014,
+          "f1-score": 0.8095238095238095,
+          "support": 219.0
+        },
+        "1": {
+          "precision": 0.9215219976218787,
+          "recall": 0.9923175416133163,
+          "f1-score": 0.9556103575832305,
+          "support": 781.0
+        },
+        "accuracy": 0.928,
+        "macro avg": {
+          "precision": 0.9418930742826375,
+          "recall": 0.8454738392998089,
+          "f1-score": 0.88256708355352,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9304445291992911,
+          "recall": 0.928,
+          "f1-score": 0.9236174035582173,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          153,
+          66
+        ],
+        [
+          6,
+          775
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_multiclass_os_binary",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.68,
+          "recall": 0.6210045662100456,
+          "f1-score": 0.649164677804296,
+          "support": 219.0
+        },
+        "1": {
+          "precision": 0.89625,
+          "recall": 0.9180537772087067,
+          "f1-score": 0.9070208728652751,
+          "support": 781.0
+        },
+        "accuracy": 0.853,
+        "macro avg": {
+          "precision": 0.788125,
+          "recall": 0.7695291717093762,
+          "f1-score": 0.7780927753347855,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.8488912499999999,
+          "recall": 0.853,
+          "f1-score": 0.8505503661469207,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          136,
+          83
+        ],
+        [
+          64,
+          717
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_binary_bal5000",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "full",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 0.9957983193277311,
+          "f1-score": 0.9978947368421053,
+          "support": 476.0
+        },
+        "1": {
+          "precision": 0.9961977186311787,
+          "recall": 1.0,
+          "f1-score": 0.9980952380952381,
+          "support": 524.0
+        },
+        "accuracy": 0.998,
+        "macro avg": {
+          "precision": 0.9980988593155893,
+          "recall": 0.9978991596638656,
+          "f1-score": 0.9979949874686718,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9980076045627376,
+          "recall": 0.998,
+          "f1-score": 0.997999799498747,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          474,
+          2
+        ],
+        [
+          0,
+          524
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_binary_bal5000",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "trees_only_baseline",
+      "fusion_meta": {
+        "mode": "classwise",
+        "binary_threshold": 0.5
+      },
+      "classification_report": {
+        "0": {
+          "precision": 1.0,
+          "recall": 0.9978991596638656,
+          "f1-score": 0.9989484752891693,
+          "support": 476.0
+        },
+        "1": {
+          "precision": 0.9980952380952381,
+          "recall": 1.0,
+          "f1-score": 0.9990467111534795,
+          "support": 524.0
+        },
+        "accuracy": 0.999,
+        "macro avg": {
+          "precision": 0.9990476190476191,
+          "recall": 0.9989495798319328,
+          "f1-score": 0.9989975932213244,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.9990019047619049,
+          "recall": 0.999,
+          "f1-score": 0.9989999508820678,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          475,
+          1
+        ],
+        [
+          0,
+          524
+        ]
+      ]
+    },
+    {
+      "dataset": "unsw_nb15_binary_bal5000",
+      "seed": 42,
+      "method_name": "Proposed-STGFormer",
+      "variant": "minus_trees_dst_only",
+      "fusion_meta": {},
+      "classification_report": {
+        "0": {
+          "precision": 0.989517819706499,
+          "recall": 0.9915966386554622,
+          "f1-score": 0.9905561385099685,
+          "support": 476.0
+        },
+        "1": {
+          "precision": 0.9923518164435946,
+          "recall": 0.9904580152671756,
+          "f1-score": 0.9914040114613181,
+          "support": 524.0
+        },
+        "accuracy": 0.991,
+        "macro avg": {
+          "precision": 0.9909348180750468,
+          "recall": 0.9910273269613189,
+          "f1-score": 0.9909800749856432,
+          "support": 1000.0
+        },
+        "weighted avg": {
+          "precision": 0.991002833996737,
+          "recall": 0.991,
+          "f1-score": 0.9910004239364757,
+          "support": 1000.0
+        }
+      },
+      "confusion_matrix": [
+        [
+          472,
+          4
+        ],
+        [
+          5,
+          519
+        ]
+      ]
+    }
+  ]
+}

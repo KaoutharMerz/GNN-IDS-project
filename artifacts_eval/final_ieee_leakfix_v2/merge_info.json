@@ -1,0 +1,17 @@
+{
+  "source_base": "artifacts_eval\\final_ieee_clean",
+  "source_leakfix": "artifacts_eval\\leakfix_affected_s1",
+  "affected_replaced": [
+    "kdd_cup_99_os",
+    "kdd_cup_99_os_binary",
+    "unsw_nb15_multiclass_os",
+    "unsw_nb15_multiclass_os_binary"
+  ],
+  "excluded_models": [
+    "gb"
+  ],
+  "canonical_model_mapping": {
+    "dstgnn_proposed": "proposed_stgformer"
+  },
+  "rows_raw": 114
+}

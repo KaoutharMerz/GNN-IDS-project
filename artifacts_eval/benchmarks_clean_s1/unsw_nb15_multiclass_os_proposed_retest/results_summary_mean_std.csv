@@ -1,0 +1,2 @@
+index,dataset,model,family,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,weighted_f1_std,macro_precision_mean,macro_precision_std,macro_recall_mean,macro_recall_std,roc_auc_ovr_macro_mean,roc_auc_ovr_macro_std,fit_seconds_mean,fit_seconds_std
+0,unsw_nb15_multiclass_os,dstgnn_proposed,gnn,0.625,,0.41848143045260294,,0.6633486596140672,,0.43368351731789057,,0.5073193503774571,,0.9056224029047671,,196.26173469994683,

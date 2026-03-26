@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+artifacts/
+artifacts/**/*.npz
+artifacts/**/*.npy
+artifacts/**/*.csv
+artifacts/**/*.json

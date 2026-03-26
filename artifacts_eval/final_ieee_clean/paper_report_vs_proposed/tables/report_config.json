@@ -1,0 +1,23 @@
+{
+  "main_profile": "gnn_with_refs",
+  "main_models": [
+    "gb",
+    "gcn",
+    "gat",
+    "graphsage",
+    "gin",
+    "clustergcn",
+    "arma",
+    "cagn_gat_fusion",
+    "multiscale_gat",
+    "cagn",
+    "dstgnn_proposed",
+    "proposed_stgformer"
+  ],
+  "drop_perfect_runs": true,
+  "perfect_threshold": 1.0,
+  "perfect_eps": 1e-12,
+  "raw_rows_full": 108,
+  "raw_rows_main_source": 103,
+  "excluded_perfect_rows": 0
+}

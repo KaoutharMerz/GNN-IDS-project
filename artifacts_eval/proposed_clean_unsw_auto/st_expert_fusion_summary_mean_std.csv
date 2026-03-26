@@ -1,0 +1,4 @@
+index,dataset,variant,w_gb_mean,w_gb_std,w_xgb_mean,w_xgb_std,w_dst_mean,w_dst_std,val_macro_f1_mean,val_macro_f1_std,accuracy_mean,accuracy_std,macro_f1_mean,macro_f1_std,weighted_f1_mean,weighted_f1_std,macro_precision_mean,macro_precision_std,macro_recall_mean,macro_recall_std,roc_auc_ovr_macro_mean,roc_auc_ovr_macro_std
+0,unsw_nb15_multiclass_os,full,,,,,,,0.8304266647994587,,0.764,,0.6206001189991484,,0.7912057175456373,,0.6195674673128324,,0.649976851758823,,0.949011231100333,
+1,unsw_nb15_multiclass_os,minus_trees_dst_only,0.0,,0.0,,1.0,,,,0.641,,0.44109098199985697,,0.6795572363277566,,0.4593203847079018,,0.5539990723318309,,0.9100781343412563,
+2,unsw_nb15_multiclass_os,trees_only_baseline,0.3888888888888889,,0.4,,0.2111111111111111,,0.8305697999633297,,0.778,,0.6397488642267378,,0.800132204536615,,0.6664596258282367,,0.664078360245147,,0.9116937645211275,
