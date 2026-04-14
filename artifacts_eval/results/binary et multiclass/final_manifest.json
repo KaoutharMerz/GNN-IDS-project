@@ -1,0 +1,23 @@
+{
+  "final_folder": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\99_final_rank1_curated",
+  "model_sources": {
+    "binary_all4_rank1": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\02_models\\binary_all4_final_clean_v1",
+    "multiclass_all4_rank1_nogroup": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\02_models\\multiclass_all4_final_clean_v1",
+    "unsw_multiclass_grouped_rank1": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\02_models\\unsw_grouped3_bal_seed42_h96"
+  },
+  "ablation_sources": {
+    "protocol1_ablation_official5000_cicidsmulti_nslbin_with_delta.csv": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\03_reports\\protocol_20260331_official_ablation_and_scalability\\protocol1_ablation_official5000_cicidsmulti_nslbin_with_delta.csv",
+    "protocol1_ablation_official5000_unsw_multiclass_with_delta.csv": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\03_reports\\protocol_20260331_official_ablation_and_scalability\\protocol1_ablation_official5000_unsw_multiclass_with_delta.csv",
+    "unsw_ablation_macrof1.png": "C:\\Users\\kaout\\Documents\\New project\\artifacts_eval\\proposed_v3\\03_reports\\protocol_20260331_official_ablation_and_scalability\\unsw_ablation_macrof1.png"
+  },
+  "rank1_check_non_proposed_count": [
+    [
+      "ranking_by_dataset_macro_f1.csv",
+      0
+    ],
+    [
+      "ranking_by_dataset_macro_f1.csv",
+      0
+    ]
+  ]
+}

@@ -1,75 +1,102 @@
-# IDS Reproducible Preprocessing
+﻿# ST-RelGNN for Intrusion Detection (IDS)
 
-This project starts from preprocessing first, with a setup aligned to the baseline notebook:
+This repository contains an IDS  pipeline with:
 
-- same dataset-specific loading logic
-- same feature transforms
-- same imbalance-preserving subset logic (`5000` budget by default)
-- snapshot slicing by row order (proxy temporal order)
+- reproducible preprocessing for multiple benchmark datasets
+- unified baseline benchmarking (classical ML + GNNs)
+- the proposed model reported as `ST-RelGNN`
+-  ablation outputs
 
-## 1) Install
+## Project Highlights
+
+- Binary and multiclass evaluation across:
+  - CICIDS2017
+  - KDD Cup 99
+  - NSL-KDD
+  - UNSW-NB15
+- Ablation protocol  
+
+## Current Repository Layout
+
+- `scripts/`: execution scripts (preprocess, train, ablation)
+- `src/`: model and pipeline source code
+- `notebook.ipynb`: analysis notebook (per-dataset views )
+- `artifacts_eval/results/binary et multiclass/`: final curated results
+
+Final curated folder content:
+
+- `artifacts_eval/results/binary et multiclass/final_manifest.json`
+- `artifacts_eval/results/binary et multiclass/02_models/binary_all_datasets/`
+- `artifacts_eval/results/binary et multiclass/02_models/multiclass_all_datasets/`
+- `artifacts_eval/results/binary et multiclass/02_models/unsw_multiclass_grouped_/`
+- `artifacts_eval/results/binary et multiclass/03_reports/ablation/`
+
+## Final Result Files (Reference)
+
+### Binary (all datasets)
+
+- `02_models/binary_all_datasets/ranking_by_dataset_macro_f1.csv`
+- `02_models/binary_all_datasets/results_summary_mean_std.csv`
+- `02_models/binary_all_datasets/results_raw.csv`
+- `02_models/binary_all_datasets/classification_reports.json`
+
+### Multiclass (all datasets)
+
+- `02_models/multiclass_all_datasets/ranking_by_dataset_macro_f1.csv`
+- `02_models/multiclass_all_datasets/results_summary_mean_std.csv`
+- `02_models/multiclass_all_datasets/results_raw.csv`
+- `02_models/multiclass_all_datasets/classification_reports.json`
+
+### UNSW grouped multiclass (separate run)
+
+- `02_models/unsw_multiclass_grouped_/results_summary_mean_std.csv`
+- `02_models/unsw_multiclass_grouped_/results_raw.csv`
+- `02_models/unsw_multiclass_grouped_/classification_reports.json`
+
+### Ablation
+
+- `03_reports/ablation/ablation_merged.csv`
+- `03_reports/ablation/protocol1.csv`
+- `03_reports/ablation/unsw_multiclass.csv`
+- `03_reports/ablation/unsw_ablation_macrof1.png`
+
+## Installation
 
 ```bash
 python -m pip install -r requirements.txt
 ```
 
-## 2) Run one dataset
+## Quick Start (Notebook)
+
+Open:
+
+- `notebook.ipynb`
+
+The notebook reads:
+
+- `artifacts_eval/results/binary et multiclass/02_models/binary_all_datasets/ranking_by_dataset_macro_f1.csv`
+- `artifacts_eval/results/binary et multiclass/02_models/multiclass_all_datasets/ranking_by_dataset_macro_f1.csv`
+- `artifacts_eval/results/binary et multiclass/02_models/unsw_multiclass_grouped_/results_summary_mean_std.csv`
+- `artifacts_eval/results/binary et multiclass/03_reports/ablation/ablation_merged.csv`
+
+## Reproduction Scripts
+
+- `scripts/run_preprocess.py`
+- `scripts/train_ids_models.py`
+- `scripts/run_ablation.py`
+
+Typical usage:
 
 ```bash
-python scripts/run_preprocess.py ^
-  --dataset unsw_nb15 ^
-  --root "C:\path\to\unsw-nb15" ^
-  --output "C:\path\to\artifacts\unsw" ^
-  --subset-size 5000 ^
-  --window-size 5000 ^
-  --step-size 1
+python scripts/run_preprocess.py --help
+python scripts/train_ids_models.py --help
+python scripts/run_ablation.py --help
 ```
 
-## 3) Output artifacts
+## Naming Note
 
-- `metadata.json`: full run configuration and dimensions
-- `class_distribution_preprocessed.csv`: distribution after preprocessing
-- `class_distribution_subset.csv`: distribution after subset selection
-- `train_graph.npz`, `test_graph.npz`: features, labels, edge_index
-- `snapshot_manifest.csv`: per-snapshot ranges and label distribution
+The proposed method may appear as `dstgnn_proposed` in training script arguments, while final reported tables use:
 
-## Notes
+- `ST-RelGNN`
 
-- `--preserve-original-order` can be enabled if you want sampled rows sorted by original row index before snapshot slicing.
-- By default, behavior matches the baseline style: sampled classes are concatenated in class blocks.
 
-## 4) Train Models (Binary + Multiclass)
-
-```bash
-python scripts/train_ids_models.py ^
-  --artifacts-root "C:\path\to\artifacts" ^
-  --datasets "nsl_kdd,unsw_nb15,unsw_nb15_multiclass,cicids2017,kdd_cup_99" ^
-  --models "gb,gcn,gat,graphsage,gin,clustergcn,arma,cagn_gat_fusion,multiscale_gat,cagn,dstgnn_proposed" ^
-  --seeds "42,43,44" ^
-  --epochs 200 ^
-  --hidden-dim 64 ^
-  --dst-use-focal ^
-  --dst-lambda-contrastive 0.1
-```
-
-Outputs are written to `artifacts/experiments` by default:
-- `results_raw.csv`
-- `results_summary_mean_std.csv`
-- `classification_reports.json`
-
-## 5) Run Ablation on the Proposed Model
-
-```bash
-python scripts/run_ablation.py ^
-  --artifacts-root "C:\path\to\artifacts" ^
-  --datasets "unsw_nb15_multiclass,cicids2017,nsl_kdd,kdd_cup_99" ^
-  --seeds "42,43,44" ^
-  --epochs 200 ^
-  --use-focal ^
-  --lambda-contrastive 0.1
-```
-
-Outputs are written to `artifacts/ablation` by default:
-- `ablation_raw.csv`
-- `ablation_summary_mean_std.csv`
-- `ablation_reports.json`

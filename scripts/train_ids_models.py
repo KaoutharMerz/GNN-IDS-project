@@ -10,6 +10,8 @@ import numpy as np
 import pandas as pd
 import torch
 from sklearn.ensemble import RandomForestClassifier
+from sklearn.ensemble import GradientBoostingClassifier
+from sklearn.feature_selection import mutual_info_classif
 from sklearn.linear_model import LogisticRegression
 from sklearn.metrics import (
     accuracy_score,
@@ -24,6 +26,10 @@ from sklearn.metrics import (
 from sklearn.neural_network import MLPClassifier
 from sklearn.svm import SVC
 from sklearn.tree import DecisionTreeClassifier
+try:
+    from xgboost import XGBClassifier
+except Exception:
+    XGBClassifier = None
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 SRC_DIR = PROJECT_ROOT / "src"
@@ -34,8 +40,8 @@ if str(SRC_DIR) not in sys.path:
 PROPOSED_GNN_MODEL = "dstgnn_proposed"
 # User-requested comparison set:
 # keep classical ML/DL baselines, but explicitly remove GradientBoosting ("gb").
-CLASSICAL_MODELS = ["lr", "dt", "nn", "svm", "rf"]
-CLASSICAL_REFERENCE_MODELS = ["rf", "svm", "nn", "dt", "lr"]
+CLASSICAL_MODELS = ["lr", "dt", "nn", "svm", "rf", "xgboost", "gb"]
+CLASSICAL_REFERENCE_MODELS = ["rf", "svm", "nn", "dt", "lr", "xgboost", "gb"]
 GNN_MODELS = [
     "gcn",
     "gat",
@@ -90,6 +96,77 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     parser.add_argument("--classical-max-iter", type=int, default=400)
     parser.add_argument(
+        "--binary-threshold-mode",
+        choices=["fixed_0.5", "train_f1_opt"],
+        default="fixed_0.5",
+        help=(
+            "For binary GNN outputs: "
+            "'fixed_0.5' uses sigmoid threshold 0.5; "
+            "'train_f1_opt' selects threshold maximizing train macro-F1, then applies on test."
+        ),
+    )
+    parser.add_argument(
+        "--classical-corr-filter",
+        choices=["none", "pearson"],
+        default="none",
+        help=(
+            "Optional train-only feature filter for classical models. "
+            "'pearson' drops features whose |corr(feature, y_train)| >= threshold."
+        ),
+    )
+    parser.add_argument(
+        "--classical-corr-threshold",
+        type=float,
+        default=0.95,
+        help="Absolute correlation threshold for --classical-corr-filter=pearson.",
+    )
+    parser.add_argument(
+        "--classical-corr-min-features",
+        type=int,
+        default=5,
+        help="Minimum number of features kept after classical correlation filtering.",
+    )
+    parser.add_argument(
+        "--classical-mi-drop-top-ratio",
+        type=float,
+        default=0.0,
+        help=(
+            "Optional train-only univariate leak guard for classical models: "
+            "drop top-K most label-informative features by mutual information. "
+            "0.0 disables."
+        ),
+    )
+    parser.add_argument(
+        "--classical-mi-min-features",
+        type=int,
+        default=5,
+        help="Minimum number of features kept after mutual-information drop filter.",
+    )
+    parser.add_argument(
+        "--classical-introduce-feature-correlation-level",
+        type=float,
+        default=0.0,
+        help=(
+            " ML transform: if >0, multiply features by a random correlation "
+            "matrix sampled in [level, 1.0] (applied to train and test with train-seeded matrix)."
+        ),
+    )
+    parser.add_argument(
+        "--classical-mi-keep-ratio",
+        type=float,
+        default=1.0,
+        help=(
+            " ML transform: keep top-K MI features on train only, then apply same "
+            "feature indices to test. 1.0 disables this step."
+        ),
+    )
+    parser.add_argument(
+        "--classical-mi-keep-min-features",
+        type=int,
+        default=5,
+        help="Minimum features kept when --classical-mi-keep-ratio < 1.0.",
+    )
+    parser.add_argument(
         "--max-reported-metric",
         type=float,
         default=0.9999,
@@ -112,6 +189,15 @@ def parse_args() -> argparse.Namespace:
         help="Max nodes used in NT-Xent (subsample above this to reduce O(N^2) time/memory).",
     )
     parser.add_argument(
+        "--dst-class-weight-power",
+        type=float,
+        default=1.0,
+        help=(
+            "Exponent for multiclass inverse-frequency weights in the proposed model. "
+            "1.0 keeps standard inverse frequency; >1.0 emphasizes rare classes."
+        ),
+    )
+    parser.add_argument(
         "--early-stopping-patience",
         type=int,
         default=15,
@@ -124,6 +210,22 @@ def parse_args() -> argparse.Namespace:
         help="Minimum train-loss improvement to reset early-stopping patience.",
     )
     parser.add_argument("--dst-logit-adjust-tau", type=float, default=0.0)
+    parser.add_argument("--dst-disable-tabular-shortcut", action="store_true")
+    parser.add_argument("--dst-disable-confidence-temporal-bypass", action="store_true")
+    parser.add_argument("--dst-temporal-confidence-target", type=float, default=0.70)
+    parser.add_argument("--dst-temporal-confidence-slope-init", type=float, default=8.0)
+    parser.add_argument("--dst-temporal-confidence-min-scale", type=float, default=0.20)
+    parser.add_argument("--dst-aux-supervision-weight", type=float, default=0.10)
+    parser.add_argument("--dst-aux-temporal-weight", type=float, default=0.10)
+    parser.add_argument("--dst-aux-prototype-weight", type=float, default=0.05)
+    parser.add_argument("--dst-strength-reg-weight", type=float, default=0.20)
+    parser.add_argument("--dst-hierarchy-entropy-weight", type=float, default=0.02)
+    parser.add_argument("--dst-temporal-distill-weight", type=float, default=0.0)
+    parser.add_argument("--dst-temporal-distill-temperature", type=float, default=2.0)
+    parser.add_argument("--dst-temporal-positive-gain-weight", type=float, default=0.0)
+    parser.add_argument("--dst-temporal-positive-gain-margin", type=float, default=0.02)
+    parser.add_argument("--dst-min-module-strength", type=float, default=0.25)
+    parser.add_argument("--dst-temporal-strength-init", type=float, default=-1.2)
     parser.add_argument("--dst-disable-temporal-module", action="store_true")
     parser.add_argument("--dst-disable-prototype-head", action="store_true")
     parser.add_argument("--dst-disable-relation-residual", action="store_true")
@@ -181,7 +283,237 @@ def _build_classical_model(model_name: str, *, seed: int, max_iter: int, y_train
             n_jobs=1,
             class_weight="balanced_subsample",
         )
+    if key == "xgboost":
+        if XGBClassifier is None:
+            raise RuntimeError("xgboost is not installed in this environment")
+        return XGBClassifier(
+            n_estimators=300,
+            learning_rate=0.1,
+            max_depth=6,
+            subsample=0.9,
+            colsample_bytree=0.9,
+            objective="binary:logistic" if int(np.unique(y_train).size) == 2 else "multi:softprob",
+            eval_metric="logloss",
+            random_state=seed,
+            n_jobs=1,
+            verbosity=0,
+        )
+    if key == "gb":
+        return GradientBoostingClassifier(random_state=seed)
     raise ValueError(f"Unsupported classical model name: {model_name}")
+
+
+def _resolve_models_with_availability(models: list[str]) -> list[str]:
+    out: list[str] = []
+    for m in models:
+        if m == "xgboost" and XGBClassifier is None:
+            print("    [skip] xgboost model requested but xgboost is not installed.")
+            continue
+        out.append(m)
+    return out
+
+
+def _apply_train_only_corr_filter(
+    x_train: np.ndarray,
+    y_train: np.ndarray,
+    x_test: np.ndarray,
+    *,
+    method: str,
+    threshold: float,
+    min_features: int,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    info: dict[str, Any] = {
+        "method": method,
+        "threshold": float(threshold),
+        "input_features": int(x_train.shape[1]),
+        "kept_features": int(x_train.shape[1]),
+        "dropped_features": 0,
+        "max_abs_corr": None,
+        "applied": False,
+    }
+    if method == "none":
+        return x_train, x_test, info
+    if method != "pearson":
+        raise ValueError(f"Unsupported classical correlation filter: {method}")
+
+    if x_train.ndim != 2 or x_test.ndim != 2:
+        return x_train, x_test, info
+    if x_train.shape[1] == 0:
+        return x_train, x_test, info
+
+    y = y_train.astype(float).reshape(-1)
+    y_std = float(np.std(y))
+    if y_std <= 1e-12:
+        return x_train, x_test, info
+
+    y_center = y - float(np.mean(y))
+    corrs = np.zeros(x_train.shape[1], dtype=float)
+    for i in range(x_train.shape[1]):
+        xv = x_train[:, i].astype(float)
+        xv_std = float(np.std(xv))
+        if xv_std <= 1e-12:
+            corrs[i] = 0.0
+            continue
+        cov = float(np.mean((xv - float(np.mean(xv))) * y_center))
+        corrs[i] = abs(cov / (xv_std * y_std))
+
+    info["max_abs_corr"] = float(np.max(corrs))
+    drop_mask = corrs >= float(threshold)
+    keep_idx = np.where(~drop_mask)[0]
+
+    min_keep = max(1, int(min_features))
+    if keep_idx.size < min_keep:
+        # Safety guard: keep at least min_keep least-correlated features.
+        keep_idx = np.argsort(corrs)[: min(min_keep, x_train.shape[1])]
+    keep_idx = np.sort(keep_idx)
+    drop_count = int(x_train.shape[1] - keep_idx.size)
+
+    info["applied"] = bool(drop_count > 0)
+    info["kept_features"] = int(keep_idx.size)
+    info["dropped_features"] = drop_count
+
+    return x_train[:, keep_idx], x_test[:, keep_idx], info
+
+
+def _apply_train_only_mi_drop_filter(
+    x_train: np.ndarray,
+    y_train: np.ndarray,
+    x_test: np.ndarray,
+    *,
+    drop_top_ratio: float,
+    min_features: int,
+    seed: int,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    info: dict[str, Any] = {
+        "drop_top_ratio": float(drop_top_ratio),
+        "input_features": int(x_train.shape[1]),
+        "kept_features": int(x_train.shape[1]),
+        "dropped_features": 0,
+        "applied": False,
+    }
+    ratio = float(drop_top_ratio)
+    if ratio <= 0.0:
+        return x_train, x_test, info
+    if x_train.ndim != 2 or x_test.ndim != 2:
+        return x_train, x_test, info
+    if x_train.shape[1] == 0:
+        return x_train, x_test, info
+    if ratio >= 1.0:
+        ratio = 0.999999
+
+    y = y_train.reshape(-1)
+    if np.unique(y).size <= 1:
+        return x_train, x_test, info
+
+    try:
+        mi = mutual_info_classif(
+            x_train,
+            y,
+            random_state=int(seed),
+        )
+    except Exception:
+        return x_train, x_test, info
+
+    n_features = int(x_train.shape[1])
+    n_drop = int(np.floor(n_features * ratio))
+    max_drop = max(0, n_features - max(1, int(min_features)))
+    n_drop = min(n_drop, max_drop)
+    if n_drop <= 0:
+        return x_train, x_test, info
+
+    # Drop highest-MI features, keep the rest.
+    drop_idx = np.argsort(mi)[-n_drop:]
+    keep_mask = np.ones(n_features, dtype=bool)
+    keep_mask[drop_idx] = False
+    keep_idx = np.where(keep_mask)[0]
+
+    info["applied"] = True
+    info["kept_features"] = int(keep_idx.size)
+    info["dropped_features"] = int(n_drop)
+    return x_train[:, keep_idx], x_test[:, keep_idx], info
+
+
+def _introduce_feature_correlation_train_test(
+    x_train: np.ndarray,
+    x_test: np.ndarray,
+    *,
+    correlation_level: float,
+    seed: int,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    info: dict[str, Any] = {
+        "correlation_level": float(correlation_level),
+        "input_features": int(x_train.shape[1]),
+        "applied": False,
+    }
+    level = float(correlation_level)
+    if level <= 0.0:
+        return x_train, x_test, info
+    if x_train.ndim != 2 or x_test.ndim != 2:
+        return x_train, x_test, info
+    if x_train.shape[1] == 0:
+        return x_train, x_test, info
+    level = min(max(level, 0.0), 0.999999)
+    rng = np.random.default_rng(int(seed))
+    num_features = int(x_train.shape[1])
+    corr_matrix = rng.uniform(level, 1.0, size=(num_features, num_features)).astype(np.float32)
+    x_train_corr = np.matmul(x_train.astype(np.float32, copy=False), corr_matrix)
+    x_test_corr = np.matmul(x_test.astype(np.float32, copy=False), corr_matrix)
+    info["applied"] = True
+    return x_train_corr, x_test_corr, info
+
+
+def _apply_train_only_mi_keep_filter(
+    x_train: np.ndarray,
+    y_train: np.ndarray,
+    x_test: np.ndarray,
+    *,
+    keep_ratio: float,
+    min_features: int,
+    seed: int,
+) -> tuple[np.ndarray, np.ndarray, dict[str, Any]]:
+    info: dict[str, Any] = {
+        "keep_ratio": float(keep_ratio),
+        "input_features": int(x_train.shape[1]),
+        "kept_features": int(x_train.shape[1]),
+        "dropped_features": 0,
+        "applied": False,
+    }
+    ratio = float(keep_ratio)
+    if ratio >= 1.0:
+        return x_train, x_test, info
+    if ratio <= 0.0:
+        ratio = 1e-6
+    if x_train.ndim != 2 or x_test.ndim != 2:
+        return x_train, x_test, info
+    if x_train.shape[1] == 0:
+        return x_train, x_test, info
+
+    y = y_train.reshape(-1)
+    if np.unique(y).size <= 1:
+        return x_train, x_test, info
+
+    try:
+        mi = mutual_info_classif(
+            x_train,
+            y,
+            random_state=int(seed),
+        )
+    except Exception:
+        return x_train, x_test, info
+
+    n_features = int(x_train.shape[1])
+    n_keep = int(np.floor(n_features * ratio))
+    n_keep = max(1, max(int(min_features), n_keep))
+    n_keep = min(n_keep, n_features)
+    if n_keep >= n_features:
+        return x_train, x_test, info
+
+    keep_idx = np.argsort(mi)[-n_keep:]
+    keep_idx = np.sort(keep_idx)
+    info["applied"] = True
+    info["kept_features"] = int(n_keep)
+    info["dropped_features"] = int(n_features - n_keep)
+    return x_train[:, keep_idx], x_test[:, keep_idx], info
 
 
 def _evaluate_predictions(
@@ -236,6 +568,33 @@ def _evaluate_predictions(
     return metrics
 
 
+def _binary_probs_from_logits(logits: np.ndarray) -> np.ndarray:
+    if logits.ndim == 2 and logits.shape[1] > 1:
+        z = logits - np.max(logits, axis=1, keepdims=True)
+        exp = np.exp(z)
+        probs = exp / np.clip(np.sum(exp, axis=1, keepdims=True), 1e-12, None)
+        return probs[:, 1].reshape(-1)
+    z = np.clip(logits.reshape(-1), -60.0, 60.0)
+    return 1.0 / (1.0 + np.exp(-z))
+
+
+def _select_threshold_by_train_macro_f1(y_true: np.ndarray, probs: np.ndarray) -> float:
+    y = y_true.reshape(-1).astype(int)
+    p = probs.reshape(-1).astype(float)
+    if np.unique(y).size < 2:
+        return 0.5
+    grid = np.linspace(0.01, 0.99, 99, dtype=float)
+    best_t = 0.5
+    best_f1 = -1.0
+    for t in grid:
+        pred = (p >= t).astype(int)
+        f1 = float(f1_score(y, pred, average="macro", zero_division=0))
+        if f1 > best_f1:
+            best_f1 = f1
+            best_t = float(t)
+    return best_t
+
+
 def _cap_metric_dict(metrics: dict[str, Any], metric_cap: float | None) -> dict[str, Any]:
     if metric_cap is None:
         return metrics
@@ -270,6 +629,7 @@ def main() -> None:
         load_graph_pack,
         save_json,
         set_seed,
+        train_and_predict_logits,
         train_and_evaluate,
     )
     artifacts_root = Path(args.artifacts_root).expanduser().resolve()
@@ -281,6 +641,7 @@ def main() -> None:
     models = [_canonical_model_name(m) for m in models]
     seen: set[str] = set()
     models = [m for m in models if not (m in seen or seen.add(m))]
+    models = _resolve_models_with_availability(models)
     unknown_models = [m for m in models if (m not in CLASSICAL_MODELS and m not in GNN_MODELS)]
     if unknown_models:
         raise ValueError(
@@ -318,9 +679,102 @@ def main() -> None:
         for seed in seeds:
             set_seed(seed)
             print(f"  Seed: {seed}")
+            x_train_classical = x_train
+            x_test_classical = x_test
+            feature_corr_info: dict[str, Any] = {
+                "correlation_level": float(args.classical_introduce_feature_correlation_level),
+                "input_features": int(x_train.shape[1]),
+                "applied": False,
+            }
+            mi_keep_info: dict[str, Any] = {
+                "keep_ratio": float(args.classical_mi_keep_ratio),
+                "input_features": int(x_train.shape[1]),
+                "kept_features": int(x_train.shape[1]),
+                "dropped_features": 0,
+                "applied": False,
+            }
+            corr_filter_info: dict[str, Any] = {
+                "method": "none",
+                "threshold": None,
+                "input_features": int(x_train.shape[1]),
+                "kept_features": int(x_train.shape[1]),
+                "dropped_features": 0,
+                "max_abs_corr": None,
+                "applied": False,
+            }
+            mi_filter_info: dict[str, Any] = {
+                "drop_top_ratio": float(args.classical_mi_drop_top_ratio),
+                "input_features": int(x_train.shape[1]),
+                "kept_features": int(x_train.shape[1]),
+                "dropped_features": 0,
+                "applied": False,
+            }
+            if float(args.classical_introduce_feature_correlation_level) > 0.0:
+                (
+                    x_train_classical,
+                    x_test_classical,
+                    feature_corr_info,
+                ) = _introduce_feature_correlation_train_test(
+                    x_train_classical,
+                    x_test_classical,
+                    correlation_level=float(args.classical_introduce_feature_correlation_level),
+                    seed=int(seed),
+                )
+                print(
+                    "      Classical paper-transform: feature correlation "
+                    f"(level={feature_corr_info['correlation_level']}, "
+                    f"applied={feature_corr_info['applied']})"
+                )
+            if float(args.classical_mi_keep_ratio) < 1.0:
+                x_train_classical, x_test_classical, mi_keep_info = _apply_train_only_mi_keep_filter(
+                    x_train_classical,
+                    y_train,
+                    x_test_classical,
+                    keep_ratio=float(args.classical_mi_keep_ratio),
+                    min_features=int(args.classical_mi_keep_min_features),
+                    seed=int(seed),
+                )
+                print(
+                    "      Classical paper-transform: MI keep "
+                    f"{mi_keep_info['kept_features']}/{mi_keep_info['input_features']} "
+                    f"(dropped={mi_keep_info['dropped_features']})"
+                )
+            if args.classical_corr_filter != "none":
+                x_train_classical, x_test_classical, corr_filter_info = _apply_train_only_corr_filter(
+                    x_train_classical,
+                    y_train,
+                    x_test_classical,
+                    method=args.classical_corr_filter,
+                    threshold=args.classical_corr_threshold,
+                    min_features=args.classical_corr_min_features,
+                )
+                print(
+                    "      Classical corr-filter "
+                    f"[{args.classical_corr_filter}]: kept "
+                    f"{corr_filter_info['kept_features']}/{corr_filter_info['input_features']} "
+                    f"features (dropped={corr_filter_info['dropped_features']}, "
+                    f"max|corr|={corr_filter_info['max_abs_corr']})"
+                )
+            if float(args.classical_mi_drop_top_ratio) > 0.0:
+                x_train_classical, x_test_classical, mi_filter_info = _apply_train_only_mi_drop_filter(
+                    x_train_classical,
+                    y_train,
+                    x_test_classical,
+                    drop_top_ratio=float(args.classical_mi_drop_top_ratio),
+                    min_features=int(args.classical_mi_min_features),
+                    seed=int(seed),
+                )
+                print(
+                    "      Classical MI leak-guard: dropped "
+                    f"{mi_filter_info['dropped_features']} / {mi_filter_info['input_features']} "
+                    f"(kept={mi_filter_info['kept_features']})"
+                )
 
             for model_name in models:
                 print(f"    Training model: {model_name}")
+                # Re-seed before each model to avoid order-dependent RNG drift
+                # (the proposed model is usually trained last in the loop).
+                set_seed(seed)
                 t0 = time.perf_counter()
                 if _is_classical_model(model_name):
                     try:
@@ -330,9 +784,9 @@ def main() -> None:
                             max_iter=args.classical_max_iter,
                             y_train=y_train,
                         )
-                        clf.fit(x_train, y_train)
-                        y_pred = clf.predict(x_test)
-                        y_score = clf.predict_proba(x_test) if hasattr(clf, "predict_proba") else None
+                        clf.fit(x_train_classical, y_train)
+                        y_pred = clf.predict(x_test_classical)
+                        y_score = clf.predict_proba(x_test_classical) if hasattr(clf, "predict_proba") else None
                         metrics = _evaluate_predictions(
                             y_true=y_test,
                             y_pred=y_pred,
@@ -362,6 +816,7 @@ def main() -> None:
                         cfg.feature_mask_rate = args.dst_feature_mask
                         cfg.contrastive_max_nodes = args.dst_contrastive_max_nodes
                         cfg.logit_adjust_tau = args.dst_logit_adjust_tau
+                        cfg.class_weight_power = float(args.dst_class_weight_power)
                         dst_cfg = {
                             "use_hetero": True,
                             "use_gated_fusion": True,
@@ -370,6 +825,22 @@ def main() -> None:
                             "use_prototype_head": not args.dst_disable_prototype_head,
                             "use_relation_residual": not args.dst_disable_relation_residual,
                             "use_hierarchical_fusion": not args.dst_disable_hierarchical_fusion,
+                            "use_tabular_shortcut": not args.dst_disable_tabular_shortcut,
+                            "use_confidence_temporal_bypass": not args.dst_disable_confidence_temporal_bypass,
+                            "temporal_confidence_target": args.dst_temporal_confidence_target,
+                            "temporal_confidence_slope_init": args.dst_temporal_confidence_slope_init,
+                            "temporal_confidence_min_scale": args.dst_temporal_confidence_min_scale,
+                            "aux_supervision_weight": args.dst_aux_supervision_weight,
+                            "aux_temporal_weight": args.dst_aux_temporal_weight,
+                            "aux_prototype_weight": args.dst_aux_prototype_weight,
+                            "strength_reg_weight": args.dst_strength_reg_weight,
+                            "hierarchy_entropy_weight": args.dst_hierarchy_entropy_weight,
+                            "temporal_distill_weight": args.dst_temporal_distill_weight,
+                            "temporal_distill_temperature": args.dst_temporal_distill_temperature,
+                            "temporal_positive_gain_weight": args.dst_temporal_positive_gain_weight,
+                            "temporal_positive_gain_margin": args.dst_temporal_positive_gain_margin,
+                            "min_module_strength": args.dst_min_module_strength,
+                            "temporal_strength_init": args.dst_temporal_strength_init,
                         }
 
                     model = build_model(
@@ -379,8 +850,25 @@ def main() -> None:
                         output_dim=output_dim,
                         dst_cfg_overrides=dst_cfg,
                     )
-                    metrics = train_and_evaluate(model, train_pack, test_pack, cfg)
-                    metrics = _cap_metric_dict(metrics, metric_cap)
+                    is_binary_task = int(np.unique(y_train).size) == 2
+                    if args.binary_threshold_mode == "train_f1_opt" and is_binary_task:
+                        train_logits_t, test_logits_t = train_and_predict_logits(model, train_pack, test_pack, cfg)
+                        train_logits = train_logits_t.numpy()
+                        test_logits = test_logits_t.numpy()
+                        train_probs = _binary_probs_from_logits(train_logits)
+                        test_probs = _binary_probs_from_logits(test_logits)
+                        best_threshold = _select_threshold_by_train_macro_f1(y_train, train_probs)
+                        y_pred = (test_probs >= best_threshold).astype(int)
+                        metrics = _evaluate_predictions(
+                            y_true=y_test,
+                            y_pred=y_pred,
+                            y_score=test_probs,
+                            max_reported_metric=metric_cap,
+                        )
+                        metrics["binary_threshold"] = float(best_threshold)
+                    else:
+                        metrics = train_and_evaluate(model, train_pack, test_pack, cfg)
+                        metrics = _cap_metric_dict(metrics, metric_cap)
 
                 elapsed = time.perf_counter() - t0
                 report = metrics.pop("classification_report")
@@ -395,6 +883,62 @@ def main() -> None:
                         "proposed"
                         if is_proposed
                         else ("classical" if _is_classical_model(model_name) else "gnn")
+                    ),
+                    "classical_corr_filter": (
+                        args.classical_corr_filter if _is_classical_model(model_name) else "none"
+                    ),
+                    "classical_feature_corr_level": (
+                        float(args.classical_introduce_feature_correlation_level)
+                        if _is_classical_model(model_name)
+                        else None
+                    ),
+                    "classical_feature_corr_applied": (
+                        bool(feature_corr_info["applied"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_keep_ratio": (
+                        float(args.classical_mi_keep_ratio) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_keep_input_features": (
+                        int(mi_keep_info["input_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_keep_kept_features": (
+                        int(mi_keep_info["kept_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_keep_dropped_features": (
+                        int(mi_keep_info["dropped_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_corr_threshold": (
+                        float(args.classical_corr_threshold) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_corr_input_features": (
+                        int(corr_filter_info["input_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_corr_kept_features": (
+                        int(corr_filter_info["kept_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_corr_dropped_features": (
+                        int(corr_filter_info["dropped_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_corr_max_abs": (
+                        (
+                            float(corr_filter_info["max_abs_corr"])
+                            if corr_filter_info["max_abs_corr"] is not None
+                            else None
+                        )
+                        if _is_classical_model(model_name)
+                        else None
+                    ),
+                    "classical_mi_drop_top_ratio": (
+                        float(args.classical_mi_drop_top_ratio) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_input_features": (
+                        int(mi_filter_info["input_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_kept_features": (
+                        int(mi_filter_info["kept_features"]) if _is_classical_model(model_name) else None
+                    ),
+                    "classical_mi_dropped_features": (
+                        int(mi_filter_info["dropped_features"]) if _is_classical_model(model_name) else None
                     ),
                     **metrics,
                     "fit_seconds": float(elapsed),
@@ -445,6 +989,15 @@ def main() -> None:
             "weight_decay": args.weight_decay,
             "session_k": args.session_k,
             "classical_max_iter": args.classical_max_iter,
+            "binary_threshold_mode": args.binary_threshold_mode,
+            "classical_corr_filter": args.classical_corr_filter,
+            "classical_corr_threshold": args.classical_corr_threshold,
+            "classical_corr_min_features": args.classical_corr_min_features,
+            "classical_introduce_feature_correlation_level": args.classical_introduce_feature_correlation_level,
+            "classical_mi_keep_ratio": args.classical_mi_keep_ratio,
+            "classical_mi_keep_min_features": args.classical_mi_keep_min_features,
+            "classical_mi_drop_top_ratio": args.classical_mi_drop_top_ratio,
+            "classical_mi_min_features": args.classical_mi_min_features,
             "max_reported_metric": args.max_reported_metric,
             "early_stopping_patience": args.early_stopping_patience,
             "early_stopping_min_delta": args.early_stopping_min_delta,
@@ -459,6 +1012,23 @@ def main() -> None:
                 "feature_mask": args.dst_feature_mask,
                 "contrastive_max_nodes": args.dst_contrastive_max_nodes,
                 "logit_adjust_tau": args.dst_logit_adjust_tau,
+                "class_weight_power": args.dst_class_weight_power,
+                "disable_tabular_shortcut": bool(args.dst_disable_tabular_shortcut),
+                "disable_confidence_temporal_bypass": bool(args.dst_disable_confidence_temporal_bypass),
+                "temporal_confidence_target": args.dst_temporal_confidence_target,
+                "temporal_confidence_slope_init": args.dst_temporal_confidence_slope_init,
+                "temporal_confidence_min_scale": args.dst_temporal_confidence_min_scale,
+                "aux_supervision_weight": args.dst_aux_supervision_weight,
+                "aux_temporal_weight": args.dst_aux_temporal_weight,
+                "aux_prototype_weight": args.dst_aux_prototype_weight,
+                "strength_reg_weight": args.dst_strength_reg_weight,
+                "hierarchy_entropy_weight": args.dst_hierarchy_entropy_weight,
+                "temporal_distill_weight": args.dst_temporal_distill_weight,
+                "temporal_distill_temperature": args.dst_temporal_distill_temperature,
+                "temporal_positive_gain_weight": args.dst_temporal_positive_gain_weight,
+                "temporal_positive_gain_margin": args.dst_temporal_positive_gain_margin,
+                "min_module_strength": args.dst_min_module_strength,
+                "temporal_strength_init": args.dst_temporal_strength_init,
                 "disable_temporal_module": bool(args.dst_disable_temporal_module),
                 "disable_prototype_head": bool(args.dst_disable_prototype_head),
                 "disable_relation_residual": bool(args.dst_disable_relation_residual),

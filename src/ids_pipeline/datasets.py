@@ -224,7 +224,7 @@ def load_unsw_nb15(root: Path, *, keep_attack_cat: bool = False) -> pd.DataFrame
                 df.loc[label_num.eq(0) & missing_attack_cat, "attack_cat"] = "normal"
             df["attack_cat"] = df["attack_cat"].fillna("unknown_attack").astype(str).str.strip()
 
-        # Critical leakage fix for multiclass:
+        #  leakage fix for multiclass:
         # the binary label (normal/attack) is the collapsed target and leaks
         # target information when attack_cat is used as target.
         if "label" in df.columns:
@@ -293,7 +293,7 @@ def load_kdd_cup_99(root: Path, file_name: str = "kddcup.data_10_percent.gz") ->
 
     df["Attack Type"] = df["target"].apply(to_attack_type)
 
-    # Critical leakage fix:
+    #  leakage fix:
     # "target" is the raw attack label from which "Attack Type" is derived.
     # Keeping it as feature would make classification near-trivial.
     if "target" in df.columns:

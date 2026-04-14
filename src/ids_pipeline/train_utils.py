@@ -45,6 +45,7 @@ class TrainConfig:
     edge_dropout_rate: float = 0.1
     feature_mask_rate: float = 0.1
     logit_adjust_tau: float = 0.0
+    class_weight_power: float = 1.0
     contrastive_max_nodes: int = 1024
     early_stopping_patience: int = 0
     early_stopping_min_delta: float = 1e-4
@@ -177,10 +178,17 @@ def compute_supervised_loss(
     return F.cross_entropy(logits, y_true.long(), weight=class_weights)
 
 
-def _compute_class_weights(y: torch.Tensor, num_classes: int, device: torch.device) -> torch.Tensor:
+def _compute_class_weights(
+    y: torch.Tensor,
+    num_classes: int,
+    device: torch.device,
+    *,
+    power: float = 1.0,
+) -> torch.Tensor:
     counts = torch.bincount(y.long().view(-1), minlength=num_classes).float().to(device)
     counts = torch.clamp(counts, min=1.0)
-    inv = 1.0 / counts
+    p = float(max(0.0, power))
+    inv = torch.pow(counts, -p)
     weights = inv / inv.mean()
     return weights
 
@@ -273,13 +281,19 @@ def train_and_evaluate(
     pos_weight: torch.Tensor | None = None
     class_priors: torch.Tensor | None = None
     if is_binary:
-        yb = train_pack.y.view(-1)
+        yb = train_pack.y.view(-1).long()
         pos = torch.clamp((yb == 1).sum().float(), min=1.0)
         neg = torch.clamp((yb == 0).sum().float(), min=1.0)
         pos_weight = (neg / pos).to(device)
     else:
-        num_classes = int(torch.max(train_pack.y).item()) + 1
-        class_weights = _compute_class_weights(train_pack.y, num_classes=num_classes, device=device)
+        # Keep priors only for optional logit-adjustment; by default tau=0.
+        num_classes = int(torch.max(torch.cat([train_pack.y.view(-1), test_pack.y.view(-1)], dim=0)).item()) + 1
+        class_weights = _compute_class_weights(
+            train_pack.y,
+            num_classes=num_classes,
+            device=device,
+            power=cfg.class_weight_power,
+        )
         class_priors = _compute_class_priors(train_pack.y, num_classes=num_classes, device=device)
 
     best_loss = float("inf")
@@ -327,7 +341,28 @@ def train_and_evaluate(
             )
             cont_loss = nt_xent_loss(z1, z2, temperature=cfg.temperature)
 
-        loss = sup_loss + cfg.lambda_contrastive * cont_loss
+        ref_aux_loss = torch.tensor(0.0, device=device)
+        if hasattr(model, "reference_aux_loss"):
+            ref_aux_fn = getattr(model, "reference_aux_loss")
+            try:
+                ref_aux_loss = ref_aux_fn(
+                    train_pack.x,
+                    train_pack.edge_index,
+                    train_pack.edge_dict,
+                    train_pack.y,
+                    logits=logits,
+                )
+            except TypeError:
+                ref_aux_loss = ref_aux_fn(
+                    train_pack.x,
+                    train_pack.edge_index,
+                    train_pack.edge_dict,
+                    train_pack.y,
+                )
+            if not torch.is_tensor(ref_aux_loss):
+                ref_aux_loss = torch.tensor(float(ref_aux_loss), device=device)
+
+        loss = sup_loss + cfg.lambda_contrastive * cont_loss + ref_aux_loss
         loss.backward()
         optimizer.step()
         loss_value = float(loss.detach().item())
@@ -371,13 +406,18 @@ def train_and_predict_logits(
     pos_weight: torch.Tensor | None = None
     class_priors: torch.Tensor | None = None
     if is_binary:
-        yb = train_pack.y.view(-1)
+        yb = train_pack.y.view(-1).long()
         pos = torch.clamp((yb == 1).sum().float(), min=1.0)
         neg = torch.clamp((yb == 0).sum().float(), min=1.0)
         pos_weight = (neg / pos).to(device)
     else:
         num_classes = int(torch.max(train_pack.y).item()) + 1
-        class_weights = _compute_class_weights(train_pack.y, num_classes=num_classes, device=device)
+        class_weights = _compute_class_weights(
+            train_pack.y,
+            num_classes=num_classes,
+            device=device,
+            power=cfg.class_weight_power,
+        )
         class_priors = _compute_class_priors(train_pack.y, num_classes=num_classes, device=device)
 
     best_loss = float("inf")
@@ -425,7 +465,28 @@ def train_and_predict_logits(
             )
             cont_loss = nt_xent_loss(z1, z2, temperature=cfg.temperature)
 
-        loss = sup_loss + cfg.lambda_contrastive * cont_loss
+        ref_aux_loss = torch.tensor(0.0, device=device)
+        if hasattr(model, "reference_aux_loss"):
+            ref_aux_fn = getattr(model, "reference_aux_loss")
+            try:
+                ref_aux_loss = ref_aux_fn(
+                    train_pack.x,
+                    train_pack.edge_index,
+                    train_pack.edge_dict,
+                    train_pack.y,
+                    logits=logits,
+                )
+            except TypeError:
+                ref_aux_loss = ref_aux_fn(
+                    train_pack.x,
+                    train_pack.edge_index,
+                    train_pack.edge_dict,
+                    train_pack.y,
+                )
+            if not torch.is_tensor(ref_aux_loss):
+                ref_aux_loss = torch.tensor(float(ref_aux_loss), device=device)
+
+        loss = sup_loss + cfg.lambda_contrastive * cont_loss + ref_aux_loss
         loss.backward()
         optimizer.step()
         loss_value = float(loss.detach().item())

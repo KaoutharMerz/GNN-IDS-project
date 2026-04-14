@@ -1,2 +1,0 @@
-dataset,seed,model,family,accuracy,macro_f1,weighted_f1,macro_precision,macro_recall,roc_auc_ovr_macro,fit_seconds
-unsw_nb15_multiclass_os,42,dstgnn_proposed,gnn,0.625,0.41848143045260294,0.6633486596140672,0.43368351731789057,0.5073193503774571,0.9056224029047671,196.26173469994683

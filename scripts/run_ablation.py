@@ -148,7 +148,7 @@ ABLATIONS_V5: dict[str, dict[str, object]] = {
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Run ablation study for the single proposed graph-temporal model.")
+    parser = argparse.ArgumentParser(description="Run ablation study for the  proposed graph-temporal model.")
     parser.add_argument("--artifacts-root", required=True)
     parser.add_argument(
         "--model",
@@ -194,6 +194,28 @@ def parse_args() -> argparse.Namespace:
         help="Minimum train-loss improvement to reset early-stopping patience.",
     )
     parser.add_argument("--logit-adjust-tau", type=float, default=0.0)
+    # Keep DST model configuration aligned with main benchmark runs.
+    parser.add_argument("--dst-disable-tabular-shortcut", action="store_true")
+    parser.add_argument("--dst-disable-confidence-temporal-bypass", action="store_true")
+    parser.add_argument("--dst-temporal-confidence-target", type=float, default=0.70)
+    parser.add_argument("--dst-temporal-confidence-slope-init", type=float, default=8.0)
+    parser.add_argument("--dst-temporal-confidence-min-scale", type=float, default=0.20)
+    parser.add_argument("--dst-aux-supervision-weight", type=float, default=0.10)
+    parser.add_argument("--dst-aux-temporal-weight", type=float, default=0.10)
+    parser.add_argument("--dst-aux-prototype-weight", type=float, default=0.05)
+    parser.add_argument("--dst-strength-reg-weight", type=float, default=0.20)
+    parser.add_argument("--dst-hierarchy-entropy-weight", type=float, default=0.02)
+    parser.add_argument("--dst-temporal-distill-weight", type=float, default=0.0)
+    parser.add_argument("--dst-temporal-distill-temperature", type=float, default=2.0)
+    parser.add_argument("--dst-temporal-positive-gain-weight", type=float, default=0.0)
+    parser.add_argument("--dst-temporal-positive-gain-margin", type=float, default=0.02)
+    parser.add_argument("--dst-min-module-strength", type=float, default=0.25)
+    parser.add_argument("--dst-temporal-strength-init", type=float, default=-1.2)
+    parser.add_argument("--dst-prototype-strength-init", type=float, default=-1.5)
+    parser.add_argument("--dst-disable-temporal-module", action="store_true")
+    parser.add_argument("--dst-disable-prototype-head", action="store_true")
+    parser.add_argument("--dst-disable-relation-residual", action="store_true")
+    parser.add_argument("--dst-disable-hierarchical-fusion", action="store_true")
     parser.add_argument("--output-dir", default="")
     return parser.parse_args()
 
@@ -221,6 +243,30 @@ def main() -> None:
     out_dir = Path(args.output_dir).expanduser().resolve() if args.output_dir else (artifacts_root / "ablation")
     out_dir.mkdir(parents=True, exist_ok=True)
     ablations = ABLATIONS_V5
+    dst_common_cfg: dict[str, Any] = {
+        "use_tabular_shortcut": not bool(args.dst_disable_tabular_shortcut),
+        "use_confidence_temporal_bypass": not bool(args.dst_disable_confidence_temporal_bypass),
+        "temporal_confidence_target": float(args.dst_temporal_confidence_target),
+        "temporal_confidence_slope_init": float(args.dst_temporal_confidence_slope_init),
+        "temporal_confidence_min_scale": float(args.dst_temporal_confidence_min_scale),
+        "aux_supervision_weight": float(args.dst_aux_supervision_weight),
+        "aux_temporal_weight": float(args.dst_aux_temporal_weight),
+        "aux_prototype_weight": float(args.dst_aux_prototype_weight),
+        "strength_reg_weight": float(args.dst_strength_reg_weight),
+        "hierarchy_entropy_weight": float(args.dst_hierarchy_entropy_weight),
+        "temporal_distill_weight": float(args.dst_temporal_distill_weight),
+        "temporal_distill_temperature": float(args.dst_temporal_distill_temperature),
+        "temporal_positive_gain_weight": float(args.dst_temporal_positive_gain_weight),
+        "temporal_positive_gain_margin": float(args.dst_temporal_positive_gain_margin),
+        "min_module_strength": float(args.dst_min_module_strength),
+        "temporal_strength_init": float(args.dst_temporal_strength_init),
+        "prototype_strength_init": float(args.dst_prototype_strength_init),
+        # Defaults for non-ablated booleans; ablation variants can override below.
+        "use_temporal_module": not bool(args.dst_disable_temporal_module),
+        "use_prototype_head": not bool(args.dst_disable_prototype_head),
+        "use_relation_residual": not bool(args.dst_disable_relation_residual),
+        "use_hierarchical_fusion": not bool(args.dst_disable_hierarchical_fusion),
+    }
 
     rows: list[dict[str, Any]] = []
 
@@ -243,12 +289,13 @@ def main() -> None:
             print(f"  Seed: {seed}")
             for ablation_name, dst_cfg in ablations.items():
                 print(f"    Variant: {ablation_name}")
+                dst_cfg_merged = {**dst_common_cfg, **dst_cfg}
                 model = build_model(
                     args.model,
                     input_dim=input_dim,
                     hidden_dim=args.hidden_dim,
                     output_dim=output_dim,
-                    dst_cfg_overrides=dst_cfg,
+                    dst_cfg_overrides=dst_cfg_merged,
                 )
                 cfg = TrainConfig(
                     epochs=args.epochs,

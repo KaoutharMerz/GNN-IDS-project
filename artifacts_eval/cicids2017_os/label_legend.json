@@ -1,8 +1,0 @@
-{
-  "BENIGN": 0,
-  "DoS GoldenEye": 1,
-  "DoS Hulk": 2,
-  "DoS Slowhttptest": 3,
-  "DoS slowloris": 4,
-  "Heartbleed": 5
-}
