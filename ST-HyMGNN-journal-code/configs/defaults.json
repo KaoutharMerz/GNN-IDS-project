@@ -1,0 +1,1506 @@
+{
+  "sthymgnn": {
+    "binary_v2": {
+      "values": {},
+      "cli": {
+        "--datasets": [
+          "bot",
+          "ton"
+        ],
+        "--seed": 42,
+        "--data-root": null,
+        "--hidden": 128,
+        "--pretrain-epochs": 50,
+        "--pretrain-patience": 15,
+        "--pretrain-lr": 0.0003,
+        "--temperature": 0.1,
+        "--hard-neg-topk": 256,
+        "--ablation": "full",
+        "--out-method": null,
+        "--head-epochs": 100,
+        "--head-patience": 20,
+        "--head-lr": 0.0005,
+        "--device": null,
+        "--max-train-graphs": null,
+        "--max-val-graphs": null,
+        "--max-test-graphs": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "load_graphs": "a91252f4eab6d09e9caf0515084e5cfb22546d2944e60cc7fb79a97c110bdd07",
+        "limit_graphs_for_smoke": "6a7aaad536b6b4c9c5128f2a4457e61c7cd7bca90571bc1e9d4da37b31e1be74",
+        "run_one": "80807c771ea569e9621edd2e34787e9023724b07845f656989a3a82a92d0fb59",
+        "main": "e254c7a3e82ca14078f15acd7e91d9dcbc113c9e2e87a2f5ccabe7cab0018164"
+      }
+    },
+    "binary_v3": {
+      "values": {},
+      "cli": {
+        "--datasets": [
+          "bot",
+          "cic",
+          "ton",
+          "unsw"
+        ],
+        "--seed": 42,
+        "--seeds": null,
+        "--hidden": 128,
+        "--pretrain-epochs": 50,
+        "--pretrain-patience": 15,
+        "--pretrain-lr": 0.0003,
+        "--temperature": 0.5,
+        "--hard-neg-topk": 256,
+        "--ablation": "full",
+        "--out-method": null,
+        "--max-supcon-n": 2000,
+        "--head-epochs": 100,
+        "--head-patience": 20,
+        "--head-lr": 0.0005,
+        "--device": null,
+        "--data-root": null,
+        "--max-train-graphs": null,
+        "--max-val-graphs": null,
+        "--max-test-graphs": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "make_out_dir": "7dbb8059aeb7eca1f013168f1d6ddc2e55114edfba04b7bd14ba56c9054b60f5",
+        "compact_graph": "b4e892be0f87e3a192ebdade485026ce75ed2c188cf22ac6bcff3b1631fb1ea0",
+        "load_graphs": "3b6aadba9a7cac4c7fd8c3f3a09e9f1cc89b0ef476902c672c5067bcdfd86b84",
+        "limit_graphs_for_smoke": "6a7aaad536b6b4c9c5128f2a4457e61c7cd7bca90571bc1e9d4da37b31e1be74",
+        "extract_embeddings": "80adfbb2cc20260a638e144873cceda848787a8c0424317f5cdd8cdbec0244be",
+        "run_one": "3c9dba325e1d20e5acd8a0e10a6c9aa29c2c045303ad7fa2a5bdd572f10b04dd",
+        "main": "68358c092b7b23d6eb3101e87343d3eff9750290cdc6c50c15a8cd48238b58ad"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "P1_HP": {
+          "hidden": 128,
+          "pretrain_epochs": 60,
+          "pretrain_lr": 0.0003,
+          "pretrain_patience": 18,
+          "temperature": 0.2,
+          "hard_neg_topk": 512,
+          "max_supcon_n": 3000,
+          "binary_supcon_mix": 0.0,
+          "confusion_pairs": "",
+          "confusion_loss_weight": 0.0,
+          "confusion_margin": 0.15,
+          "confusion_max_per_class": 512,
+          "encoder_finetune_epochs": 0,
+          "encoder_finetune_lr": 0.0001,
+          "encoder_finetune_max_edges": 3000,
+          "prototype_refine_epochs": 0,
+          "prototype_refine_lr": 8e-05,
+          "prototype_temperature": 0.2,
+          "prototype_max_edges": 3000,
+          "prototype_confusion_weight": 0.2,
+          "prototype_confusion_margin": 0.1
+        },
+        "P2_HP": {
+          "head_epochs": 100,
+          "head_patience": 20,
+          "head_lr": 0.0005,
+          "batch": 4096,
+          "class_weight_power": 0.5,
+          "head_layers": 1,
+          "head_hidden_mult": 0.5,
+          "head_dropout": 0.2,
+          "label_smoothing": 0.0,
+          "head_loss": "ce",
+          "focal_gamma": 1.5,
+          "val_metric": "macro",
+          "calibrate_bias": false,
+          "calib_metric": "macro_weighted",
+          "calib_step": 0.5,
+          "calib_rounds": 4,
+          "balanced_head_sampler": false,
+          "head_mode": "flat",
+          "head_use_flow_features": false
+        },
+        "PROFILE_PRESETS": {
+          "default": {
+            "p1": {},
+            "p2": {}
+          },
+          "strong_mc": {
+            "p1": {
+              "hidden": 192,
+              "pretrain_epochs": 90,
+              "pretrain_patience": 25,
+              "hard_neg_topk": 1024,
+              "max_supcon_n": 6000,
+              "temperature": 0.18
+            },
+            "p2": {
+              "head_epochs": 180,
+              "head_patience": 35,
+              "head_lr": 0.0003,
+              "class_weight_power": 0.75,
+              "head_layers": 2,
+              "head_hidden_mult": 1.0,
+              "head_dropout": 0.15,
+              "label_smoothing": 0.02
+            }
+          }
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "unsw_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--profile": "default",
+        "--out-method": null,
+        "--ablation": "full",
+        "--hidden": null,
+        "--pretrain-epochs": null,
+        "--pretrain-patience": null,
+        "--max-supcon-n": null,
+        "--hard-neg-topk": null,
+        "--temperature": null,
+        "--binary-supcon-mix": null,
+        "--confusion-pairs": null,
+        "--confusion-loss-weight": null,
+        "--confusion-margin": null,
+        "--confusion-max-per-class": null,
+        "--encoder-finetune-epochs": null,
+        "--encoder-finetune-lr": null,
+        "--encoder-finetune-max-edges": null,
+        "--prototype-refine-epochs": null,
+        "--prototype-refine-lr": null,
+        "--prototype-temperature": null,
+        "--prototype-max-edges": null,
+        "--prototype-confusion-weight": null,
+        "--prototype-confusion-margin": null,
+        "--head-epochs": null,
+        "--head-patience": null,
+        "--head-lr": null,
+        "--head-layers": null,
+        "--head-hidden-mult": null,
+        "--head-dropout": null,
+        "--head-mode": null,
+        "--label-smoothing": null,
+        "--head-loss": null,
+        "--focal-gamma": null,
+        "--val-metric": null,
+        "--calib-metric": null,
+        "--calib-step": null,
+        "--calib-rounds": null,
+        "--class-weight-power": null,
+        "--max-train-graphs": null,
+        "--max-val-graphs": null,
+        "--max-test-graphs": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "compact_graph": "00b092ee035befc67c34005b7bdcac491a406fc21829e41b3b7ec77b04b25ce6",
+        "load_snapshots": "590525547d5db69a5ef518817849fc8dc8fb617179a427a5ab3b3f29324aaac5",
+        "limit_graphs_for_smoke": "b9e14e9a1cad9c4b433899d4e6ae47de6112ca2396890e890aa28f400022b49c",
+        "multiclass_labels_for_graph": "0c79ca7a7770a1a273c82beccd2adb410b93ec90fabae2cc83bf1a2327e1a93c",
+        "balanced_supcon_indices": "babecf0eff2452de225bface4d12309400c93df0e63cec01db632cff409d2c8d",
+        "parse_confusion_pairs": "703eef1116b2858494e4d94a97770be24c5e0c550b416a5aba8bd30f392ab5b4",
+        "confusion_aware_margin_loss": "cc99ecda6104384c58c5a209d6b4e9296a4016a88ee0425cc4b93dbcbff1811b",
+        "_checkpoint_is_compatible": "a61d8aa9d3f6677134dfcae5850882cc30b3a00925a9cdb7e3bc91df7baf2f8e",
+        "pretrain_supcon": "305bc0550c3adf1e5bf063adc10ffa74f6d456c618589a926f67f70f5b668be8",
+        "_class_weights_from_graphs": "ab1f6b6358a0120708efe79c52bd6127ac457ed273ff4c8dccfeaaa1cb1e7d54",
+        "finetune_encoder_mc": "c6c36bf272231e9970f6e57ca992611afe95e7770d98a72f1e35a897bd5b8887",
+        "_valid_mc_xy_from_graph": "89cf337f591b118dfc0fc3171587c1837beed466560e8e803358ba63fc1bbdf9",
+        "compute_global_prototypes": "b61b72d5574b2e0e1211eb71007b0ba2f58c87f414795fb0b11bcfb4f4c7d7ff",
+        "prototype_refine_encoder": "88207fd3d6c2343b86a0c7ebca239cb81dbd6bda7a27c33b059163931ffb29d2",
+        "extract_embeddings_mc": "72f311a7874d0f4e598e45f2b2ac25c0f235a183ffb2456d4c83070c61ab4863",
+        "train_head_mc": "64019a846a41710ed2ecb185e00d29f209597621ff9cc29a84504f2370a135d0",
+        "_map_attack_labels": "f4415400bc57ad1fa4cbb782e382fe701af0347e0d3a0de818e3c5248005a9d6",
+        "train_hierarchical_head_mc": "f996ceaa399698c0a9948c9ee7873111cf592989e3d7b07f87f32ad4680cf690",
+        "predict_hierarchical_head": "4c0107e40081899de09f8d48a2875757c3010854cd913148bae83e647e36306c",
+        "_mc_selection_score": "1c7291712280b0bd939622c282b830216c0c0e7dda1520ad00f0164e6f598fc7",
+        "fit_validation_logit_bias": "44768c27beace8e77b1e80933bea454130b6650b8ca1443743075853089a9d90",
+        "run_one": "3e1682f70d456b3520c35e64059ac183cf4243818de82e7e6805b2e7186bfa8b",
+        "main": "304ce61d6f544cdaed185b01a1225ee539fd72b92e767a295d7b334a658e9c22"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "NUM_CLASSES": 7,
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ],
+        "SSL_EPOCHS": 400,
+        "HIDDEN": 512,
+        "BATCH": 1024,
+        "HNM_TOPK": 512,
+        "HEAD_EPOCHS": 200,
+        "HEAD_PATIENCE": 30,
+        "HEAD_LR": 0.0005,
+        "HEAD_BATCH": 4096,
+        "HEAD_DROPOUT": 0.15,
+        "HEAD_HIDDEN": 256
+      },
+      "cli": {
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-path": null
+      },
+      "calculations": {
+        "set_seed": "00fb364cd0eb6d26a2d3ff5885a26755d8206f9f6dfc636b91fc6749c8ea7fb9",
+        "SupConHNMSafe": "2c9a1fed5b68ee0ccd289bd5d9b4d8ddade773affedff34a545e9634f571ae26",
+        "ssl_pretrain_nan_safe": "fbcf0490529b629b0b0a5de8c518d2582a8a7538d2ae0c0ce4d278c9678ee419",
+        "MLPHead": "8d64108f17fb67feb676269653cff204fef5dc4d6709189b90ac46c17d26237e",
+        "train_mlp_head": "ae4e06ec99d2b0b87be31c238096730044da94b2ae964452d1573ce2a08d8a1c",
+        "predict_mlp": "f5848d628cdb6d6b7c041357e4cc12240c8d7288901ae277832de89f9ce84650",
+        "run_one": "11737a18ca1ee09e904e6785363f8fdc05decb5137a10d05de63b63d7411cd8a",
+        "main": "2dd4a61080ab02a529d89e3b840686abb667d9fb3bc3815db1d5b1a88c3a4ab6"
+      }
+    }
+  },
+  "dids": {
+    "binary": {
+      "values": {},
+      "cli": {
+        "--group": "all",
+        "--device": null,
+        "--dids-code": null,
+        "--data-root": null
+      },
+      "calculations": {
+        "_scatter_argmax_pure": "a16a61739a6472e3ef344a12b3f78795da909314ea5786dfc050cf75c4888bb5",
+        "_expand_scatter_index": "32633cb022f1e70f43a916775abe4d56483ddb6457ac00ce96d53dfa5c37deb7",
+        "_scatter_add_pure": "e459efaf403b8292f29c495f1e6c0df108951e85b3ec9e63ab19330990ffa764",
+        "_scatter_mean_pure": "6b059b7b689103859b8bd55879f7c57a65e37e49082eca0154a54638cb86735f",
+        "_scatter_pure": "bf54cd6f77a47b77889acc48fa79cd010e1ab81162e11bc383dd7013aaae2765",
+        "_install_torch_scatter_fallback": "64e7ae539f73773b839991e63493ffe5c9ede04ad5f3be8e54a7bdf192e22fb6",
+        "_early_arg_value": "dc9272a8774e49a067ee8d141445a3b748bb6a67b55d70e76763caab742b8909",
+        "standard_result_location": "2511426b53103b0147e51463f7d013722d647d26213559644c11fbfa2e0161ec",
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "chrono_split_td": "89a5b8edc4cde4b9622ba97c29a10ec2602409147ae7e7ec25721b9e2ea2c2f5",
+        "run_one": "d46eb1736d72c550f6cd4114b6719655be9f8592d2179605a9798fa6d40f1229",
+        "main": "ffd7dc26eafa3f1d7f9ababd08a1c0905b517a518c9ec503bb1c13322483f705"
+      }
+    },
+    "multiclass": {
+      "values": {},
+      "cli": {
+        "--group": "all",
+        "--device": null,
+        "--dids-code": null,
+        "--data-root": null
+      },
+      "calculations": {
+        "_scatter_argmax_pure": "a16a61739a6472e3ef344a12b3f78795da909314ea5786dfc050cf75c4888bb5",
+        "_expand_scatter_index": "32633cb022f1e70f43a916775abe4d56483ddb6457ac00ce96d53dfa5c37deb7",
+        "_scatter_add_pure": "e459efaf403b8292f29c495f1e6c0df108951e85b3ec9e63ab19330990ffa764",
+        "_scatter_mean_pure": "6b059b7b689103859b8bd55879f7c57a65e37e49082eca0154a54638cb86735f",
+        "_scatter_pure": "bf54cd6f77a47b77889acc48fa79cd010e1ab81162e11bc383dd7013aaae2765",
+        "_install_torch_scatter_fallback": "64e7ae539f73773b839991e63493ffe5c9ede04ad5f3be8e54a7bdf192e22fb6",
+        "_early_arg_value": "dc9272a8774e49a067ee8d141445a3b748bb6a67b55d70e76763caab742b8909",
+        "standard_result_location": "2511426b53103b0147e51463f7d013722d647d26213559644c11fbfa2e0161ec",
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "chrono_split_td": "89a5b8edc4cde4b9622ba97c29a10ec2602409147ae7e7ec25721b9e2ea2c2f5",
+        "remap_attacks": "e16cbc39c0c7b7a5af79ef7eeac956ce207b0af9b4a82fae50277cef61cb6a65",
+        "run_one": "d6e97517bae7d4e0fcda2d2a4eaef76079e4a7be71d2fb84084ae9d44a687096",
+        "main": "c335651367fd9b10521a35baf9e4ebf212ca5b0af8be475e582bb6c72d41f38c"
+      }
+    }
+  },
+  "dlgnn": {
+    "binary": {
+      "values": {},
+      "cli": {
+        "--group": "all",
+        "--device": null,
+        "--label-ratio": null,
+        "--data-root": null,
+        "--loss-type": "focal",
+        "--focal-gamma": 2.0,
+        "--class-weight-max": 5.0,
+        "--linegraph-max-neighbors": 0,
+        "--max-train-snapshots": 0,
+        "--max-val-snapshots": 0,
+        "--max-test-snapshots": 0,
+        "--epochs": null,
+        "--patience": null
+      },
+      "calculations": {
+        "set_seed": "00fb364cd0eb6d26a2d3ff5885a26755d8206f9f6dfc636b91fc6749c8ea7fb9",
+        "load_dlgnn": "3b520177e02fb6e74e7ea59345d2ed681644e5b508a81f5e72f88c73bc6f1c6c",
+        "add_labels_mask": "00e85775dc70bf970c4ba7e1057ac7eda56daf6eda7cfe4e5873e5b93802e368",
+        "compute_train_class_weights": "168b067e86eee3aafcfaf3d8344ac405ad1c0aecfde6fc6b5367110619eda87c",
+        "make_sequences": "29c42c65c94b232088e13adf4240c88939cfb5155bcd46c0e11c19a40b1e3235",
+        "masked_sequence_loss": "841fe5bfe1d0ca0fa4edbbb2f5dc1e4b3e253fc833b1d4b7fab5052a915a9855",
+        "scores_from_logits": "e00df6bdff674354871e40d4f269d7784d9d95038cf1d0830a68b403a519ab29",
+        "best_threshold_for_macro_f1": "051b4356f8bcea145d382ed7df23208496046a7b7c32efc213991d308dec8d8b",
+        "get_or_build_lg": "94abad357e23c8c92754975db07f4c18335ace82bc507c414978601e7d49d0b8",
+        "run_one": "3615e9086235cf5ea322278188eec73b63c81344ed8f3fca53898052895cd5c1",
+        "main": "f7fd789cfab72da0b73dc440cce7babbd9eb61289be951efefe6272d9bc58f02"
+      }
+    },
+    "multiclass": {
+      "values": {},
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--label-ratio": null,
+        "--data-root": null
+      },
+      "calculations": {
+        "set_seed": "00fb364cd0eb6d26a2d3ff5885a26755d8206f9f6dfc636b91fc6749c8ea7fb9",
+        "load_dlgnn": "3b520177e02fb6e74e7ea59345d2ed681644e5b508a81f5e72f88c73bc6f1c6c",
+        "add_labels_mask": "00e85775dc70bf970c4ba7e1057ac7eda56daf6eda7cfe4e5873e5b93802e368",
+        "compute_train_class_weights": "168b067e86eee3aafcfaf3d8344ac405ad1c0aecfde6fc6b5367110619eda87c",
+        "make_sequences": "29c42c65c94b232088e13adf4240c88939cfb5155bcd46c0e11c19a40b1e3235",
+        "get_or_build_lg_mc": "19623427be55df7fada362562859ff978956685eeed3895221774aa1a69a831d",
+        "run_one": "cf33e818cbe67edd1aceee2ef4a389d877e8e87ba3ee0963a5ce4f63c87eac47",
+        "main": "899299093c3e4332402860fed77c02d893d9e8c99418efd0612e6ecea899a263"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "NUM_CLASSES": 7,
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ],
+        "DLGNN_HP": {
+          "hidden_dim": 50,
+          "num_layers": 10,
+          "alpha": 0.1,
+          "theta": 0.5,
+          "dropout": 0.1,
+          "drop_edge": 0.1,
+          "lr": 0.001,
+          "weight_decay": 0.001,
+          "epochs": 70,
+          "patience": 14,
+          "label_ratio": 0.3,
+          "seq_len": 64,
+          "overlap": 0.5
+        },
+        "TRAIN_FRAC": 0.7,
+        "VAL_FRAC": 0.15
+      },
+      "cli": {
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--window": 200
+      },
+      "calculations": {
+        "set_seed": "00fb364cd0eb6d26a2d3ff5885a26755d8206f9f6dfc636b91fc6749c8ea7fb9",
+        "load_dlgnn": "3b520177e02fb6e74e7ea59345d2ed681644e5b508a81f5e72f88c73bc6f1c6c",
+        "_build_line_graph": "4355fc02438d85272745ac130b81f5fa89f31bbdb21e007c2367f61d8224e683",
+        "build_linegraphs_mc": "cbe5ab20a1de13b951fdbb91b573321efc94428b9035958bb3732c6bcc9f7240",
+        "compute_train_class_weights": "69301731b327de96725c3ba61bbdc457fdfe9a40cbcbeae3e36ece4969bda4ff",
+        "add_labels_mask": "00e85775dc70bf970c4ba7e1057ac7eda56daf6eda7cfe4e5873e5b93802e368",
+        "make_sequences": "ed02c12a2b75bcf1c2750fad5220285f25d3b0594aae83bc0974bef60c471d26",
+        "run_one": "0563c371e3bbb649ca8d833b936fe1995dfc93b29aeb8a6e7fbb2a980972f8af",
+        "main": "d59c670e084afd755b4d39cff85b2013105fe0ee7bafe1492fb5b025d1e80fc0"
+      }
+    }
+  },
+  "dmgi": {
+    "binary": {
+      "values": {
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Attack"
+        ],
+        "NUM_CLASSES": 2,
+        "DMGI_HP": {
+          "hid": 64,
+          "K": 4,
+          "lr": 0.001,
+          "reg": 0.0001,
+          "drop": 0.0,
+          "act": "prelu",
+          "epochs": 200,
+          "patience": 20,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--dmgi-path": null,
+        "--head-input": "node_only",
+        "--edge-op": "concat",
+        "--node-feature-mode": "mean"
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "EdgeClassifier": "afffd29539c526c6a16a77ac31e8eb33c93c34bf37ab21dc555a94fab1e43b31",
+        "build_edge_features": "0ddfd32c6ef8628850aea6fd73088b4af0cb7d6cd0197cbde29f73ae17a7a2d3",
+        "run_one": "10695ac5ce7f7a6992b9add995bdf3b1226be4ccdcaae3f0167f7552b681e15a",
+        "main": "96e2f891d6c04b98116b39f559347a5f5ef3b3dc896a70f7482c49c79c77c948"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "DMGI_HP": {
+          "hid": 64,
+          "K": 4,
+          "lr": 0.001,
+          "reg": 0.0001,
+          "drop": 0.0,
+          "act": "prelu",
+          "epochs": 200,
+          "patience": 20,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--dmgi-path": null,
+        "--head-input": "node_only",
+        "--edge-op": "concat",
+        "--node-feature-mode": "mean",
+        "--clf-loss": "ce",
+        "--focal-gamma": 2.0,
+        "--class-weight-power": 1.0
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "EdgeClassifier": "8420cc283bf3fea65bb18bb0f67ef08d94572ac7b89d466d073ffce47ede9fb7",
+        "build_edge_features": "0ddfd32c6ef8628850aea6fd73088b4af0cb7d6cd0197cbde29f73ae17a7a2d3",
+        "make_class_weights": "96332f96df2e28155a3a589d453ae1a11129f945eadf814b9ac601cf376a28eb",
+        "balanced_batch_indices": "b65ab6b28b02aa7e93e546e58b7e06fbc5cb570557a80228675f1307137deaef",
+        "FocalLoss": "c304cda887f489f91641b11b6d0dff08f1ca75eb43454a1fa6439f9705933c1e",
+        "run_one": "9ed41d1ef1d424b75b45c29d21ff9cce80dd3a9e3095a286ba6e85c7c6948ec2",
+        "main": "d038415db864388cd12efe042ba88365189d3317ac49f9f78a56eadc6ffc2a22"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "NUM_CLASSES": 7,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ],
+        "BENIGN_CLS": 0
+      },
+      "cli": {
+        "--seed": 42,
+        "--epochs": 200,
+        "--clf_epochs": 50,
+        "--hid": 64,
+        "--K": 4,
+        "--lr": 0.001,
+        "--clf_lr": 0.001,
+        "--reg": 0.0001,
+        "--drop": 0.0,
+        "--patience": 20,
+        "--batch": 4096,
+        "--act": "prelu",
+        "--data-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "sp_to_torch": "db653b3b1d5574823809e4c2a95e7b10effd531812be6bda195c2fb23f834672",
+        "normalize_adj": "da220bbdcb31fa4f9243434e8838934d74ee8b2e051b82f7a7634db37c2ac8e5",
+        "load_dids": "23a2efe54201032a7823ae2aa219d18fcc74c9f5a409199c0168e2954ce24e7b",
+        "DMGIModel": "4e530413e6bfad2a6c923af019db8db69562dc2ba5bd3868cfe78b03c2da1d3e",
+        "EdgeClassifier": "3699fb20bce460ffb1dec047746b0e6821cc9c1abe069be11a6d5c34c4976b54",
+        "compute_mc_metrics": "ace01f6a92c1800bc20967e124306ee798bbedeed08ed60d3797ca8cb020c8b5",
+        "main": "b948b592e3cf2f5d35252b9257ca97048c90e89d9823b719b99b5c370872a343"
+      }
+    }
+  },
+  "egraphsage": {
+    "binary": {
+      "values": {
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Attack"
+        ],
+        "NODE_EMB_DIM": 64,
+        "EGRAPHSAGE_HP": {
+          "lr": 0.003,
+          "epochs": 50,
+          "patience": 12,
+          "batch": 512,
+          "fw": 0.4,
+          "num_sample": 8
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--eresgat-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "balanced_class_weights": "05c833d0ebe0ac72edfa6204f44ecdc3f90878e00c1476c5eac82fdad156c018",
+        "find_threshold": "e743b7ae22d3185b3c3f8ac674e4bdeada305fd525c4551bc24ac0656e5989ea",
+        "eval_batch": "380322e25a7fcfa9a9acc06bafd34b41bb0fdd05bf885dc9101d4192f814ba9f",
+        "run_one": "7b72b5ca72d2ee4ff8213f2fe66aef8c0bec7b71932f63f3dd1642fd7fe8b3be",
+        "main": "184c0b7e45f0918dd21928b09f4479026bb71c2ba93b4db870552a206d297427"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "NODE_EMB_DIM": 64,
+        "EGRAPHSAGE_HP": {
+          "lr": 0.003,
+          "epochs": 50,
+          "patience": 12,
+          "batch": 512,
+          "num_sample": 8
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--eresgat-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "balanced_class_weights": "bca9848c1c1cef4b9f2cc81608770f03126e7a29967917722f46a6f38256fe61",
+        "eval_batch_mc": "2e1444c6aae36243590eb73e6c28695d17ab81f1bb70ba66f6be65a469306de6",
+        "run_one": "454006ffd542af4b91f854e34d74c51a777b75392a92706df29da70483b4d194",
+        "main": "e746ba2fb4a602af20306b94f2132ffe3ac1c9b6c997de4d2732875a41b0cf28"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "NUM_CLASSES": 7,
+        "NODE_EMB_DIM": 64,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ]
+      },
+      "cli": {
+        "--seed": 0,
+        "--epochs": 30,
+        "--patience": 7,
+        "--batch": 500,
+        "--lr": 0.007,
+        "--num_sample": 8
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "load_dids": "f990f71cfffa4697c7d4f39efd53fccb5bcfdcca727ca49806b48e57e57cf70a",
+        "eval_batch": "f28ebf5b4fdb36fe53ed339f07c35370a4592f1416c82b74c6426596d9a8e287",
+        "compute_mc_metrics": "ace01f6a92c1800bc20967e124306ee798bbedeed08ed60d3797ca8cb020c8b5",
+        "main": "74cba999be124c65d617928fe7187316ae11619767b8b4f7bbac1988f703a7b7"
+      }
+    }
+  },
+  "eresgat": {
+    "binary": {
+      "values": {
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Attack"
+        ],
+        "ERESGAT_HP": {
+          "num_of_layers": 3,
+          "num_heads_per_layer": [
+            4,
+            4,
+            4
+          ],
+          "feat_dim_per_layer": 8,
+          "lr": 0.007,
+          "epochs": 30,
+          "patience": 7,
+          "batch": 200,
+          "fw": 0.4,
+          "add_skip_connection": false,
+          "residual": true,
+          "dropout": 0.2
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--eresgat-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "balanced_class_weights": "05c833d0ebe0ac72edfa6204f44ecdc3f90878e00c1476c5eac82fdad156c018",
+        "find_threshold": "e743b7ae22d3185b3c3f8ac674e4bdeada305fd525c4551bc24ac0656e5989ea",
+        "patch_final_classifier": "263373696ec6118b22c4c7da13695d085c95249496e89bbe3661a0fa5043698d",
+        "eval_batch": "f29a527005f144b16b2d2177f17256a27f016c78ed854a2592e207579d644e10",
+        "run_one": "17ac3361c18f837d4b293f33134d0ef089111c04ae31cf47f1c4cf8d4d27516c",
+        "main": "917fa3235dae65dc87eadefa32bfceff22a97c542bfb5f52afa6b0b1f9f7ded3"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "ERESGAT_HP": {
+          "num_of_layers": 3,
+          "num_heads_per_layer": [
+            4,
+            4,
+            4
+          ],
+          "feat_dim_per_layer": 8,
+          "lr": 0.007,
+          "epochs": 30,
+          "patience": 7,
+          "batch": 200,
+          "add_skip_connection": false,
+          "residual": true,
+          "dropout": 0.2,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "clf_batch": 4096
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--eresgat-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "balanced_class_weights": "bca9848c1c1cef4b9f2cc81608770f03126e7a29967917722f46a6f38256fe61",
+        "patch_final_classifier": "263373696ec6118b22c4c7da13695d085c95249496e89bbe3661a0fa5043698d",
+        "EdgeClassifier": "44329b2063dca934a28c45cd96aec3eed92bbd2e84bcca70129267d129955a5b",
+        "_collect_emb": "396225e2b2b83d2dc8eaad3e8f54bcbccdd1447efc7b5844429e823a43be1ed2",
+        "run_one": "c5fded71ae30bb14ab10e6cf03aefaeb35b69e312bd70cef777eaf0b94f74c35",
+        "main": "4b15f78f29f095369ce500ce7e809c61cd0bf92e7bbe755d9ab4e79f1b61d042"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "NUM_CLASSES": 7,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ]
+      },
+      "cli": {
+        "--seed": 0,
+        "--epochs": 30,
+        "--patience": 7,
+        "--batch": 200,
+        "--lr": 0.007,
+        "--data-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "load_dids": "ca0ccd6fd0b35b3f5305384c27b7556538ec95718716966c39116a12e760d968",
+        "eval_batch": "2f3fa286a8d329cda82e7a4282cc998a6d9d90ddb06fbdfd9f6c41967b66f5fb",
+        "compute_mc_metrics": "ace01f6a92c1800bc20967e124306ee798bbedeed08ed60d3797ca8cb020c8b5",
+        "main": "e85b6dc317f4edd00c3a7feb63f980aeec3f5b0d088c24405374f5d4c6239f51"
+      }
+    }
+  },
+  "euler": {
+    "binary": {
+      "values": {
+        "EULER_HP": {
+          "h_dim": 32,
+          "z_dim": 16,
+          "lr": 0.01,
+          "nratio": 1.0,
+          "window": 60000,
+          "chunk": 5,
+          "epochs": 200,
+          "patience": 10,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        },
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Attack"
+        ],
+        "NUM_CLASSES": 2
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--euler-path": null,
+        "--window-ms": 60000,
+        "--epochs": null,
+        "--patience": null,
+        "--clf-epochs": null,
+        "--clf-patience": null,
+        "--chunk": null,
+        "--max-train-snapshots": 0,
+        "--max-val-snapshots": 0,
+        "--max-test-snapshots": 0
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "_import_euler": "ebab99d75a44f0a9f314fef87984e3bf3dbcfabf01a165b78c61568660502a74",
+        "Snap": "59fc47fc58ab2d722e330230b1a18302f5e1121cc7aa7c53dfc104d6e1643be7",
+        "snaps_from_raw": "8181b97987b647a012da2eeeb74ccd0c76111c69e0c96586cfc483925f233abe",
+        "cap_snaps": "4ecdc3f66f2976a065775946ee7a4c6df3d678f4fa73fbf84c8c4a32f7e7fb44",
+        "neg_sample": "0bf0eed5102d7c9c5d34bc233c1928229733a6fbffff73dabaddd525e0dc6fd9",
+        "train_epoch": "c14990bb3b25c4820b86a7be76e4e54e11c5a0e0dbada66854abb6df78c67cd7",
+        "collect_embeddings": "a944d6185fccc7264188eaa8f7c31479ca286f88df4f70a7306de5154da56b31",
+        "score_snaps_link": "602cd449ffe8e9ed3cb4fe4e002c852c49b40fabf739d9b02dd313c1a251feb3",
+        "EdgeClassifier": "ef3aad94382879d313aefc3b5c4e028bca552510f51b6ba5e46a98e5455908ad",
+        "run_one": "9ef22effeafd1dd7f72a7bf1aae61d37c50c446599d3b18fd595437709f38211",
+        "main": "0759c2afcad69431c9ad68d36349f2e56f963eaab7079796a42a34d2e1e6ffa8"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "EULER_HP": {
+          "h_dim": 32,
+          "z_dim": 16,
+          "lr": 0.01,
+          "nratio": 1.0,
+          "window": 60000,
+          "chunk": 5,
+          "epochs": 200,
+          "patience": 10,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--euler-path": null,
+        "--window-ms": 60000,
+        "--epochs": null,
+        "--patience": null,
+        "--clf-epochs": null,
+        "--clf-patience": null,
+        "--chunk": null,
+        "--max-train-snapshots": 0,
+        "--max-val-snapshots": 0,
+        "--max-test-snapshots": 0,
+        "--head-input": "node_only"
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "_import_euler": "9709d3486b233cd0f7eeb6873f746eba9e1655074525d64f2b6169d338c79d75",
+        "SnapMC": "4568bc2e4a6a30087171fb056c2f0fb99c68ff740f10f8ea6841ed3f7f208db4",
+        "snaps_from_raw": "2d4b331484afec3bd718ead6613a7054a2085f20b07ed5d6195cbe87f8569a2a",
+        "cap_snaps": "4ecdc3f66f2976a065775946ee7a4c6df3d678f4fa73fbf84c8c4a32f7e7fb44",
+        "neg_sample": "0bf0eed5102d7c9c5d34bc233c1928229733a6fbffff73dabaddd525e0dc6fd9",
+        "train_epoch": "c14990bb3b25c4820b86a7be76e4e54e11c5a0e0dbada66854abb6df78c67cd7",
+        "collect_embeddings_mc": "782bcff7c5cd995bc0173ec40d032bf8f39104c591038e70016b04de29394d61",
+        "score_snaps_link": "602cd449ffe8e9ed3cb4fe4e002c852c49b40fabf739d9b02dd313c1a251feb3",
+        "EdgeClassifier": "8914657ec8166c237b27e3745e32ac975986e08dcc9f844b2e4f97b1c13bf05f",
+        "run_one": "7e9a763b0bc5beb2a2c3e80ba1661ef7d8a293ee69c5cd8d853d41cb3caa949c",
+        "main": "4925b8839028b9961f29a657c746a059b3820fffc1bd0d370e74de8a8f71445a"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "BENIGN_CLS": 0,
+        "N_CLS": 7,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ],
+        "EULER_HP": {
+          "h_dim": 32,
+          "z_dim": 16,
+          "lr": 0.01,
+          "nratio": 1.0,
+          "window": 600,
+          "chunk": 5,
+          "epochs": 200,
+          "patience": 10,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        }
+      },
+      "cli": {
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "Snap": "5b98fa9cb285abf2ecbf1392c58c2f46d6359a0ca911f29db1fd9577c4354468",
+        "load_dids_mc": "0cf7c04e21b68458efd09f46e7a3428b156569f64a375c7082e87b26a1fd41ff",
+        "neg_sample": "0bf0eed5102d7c9c5d34bc233c1928229733a6fbffff73dabaddd525e0dc6fd9",
+        "train_epoch": "a606c9087b697451fe072428ce74741359fc7d204f084bb532b25d821c4c0bb7",
+        "score_snaps_link": "e15df78266210fc0452c8f78cb6a63f4e04eb14a99405b53681125204527da79",
+        "collect_embeddings": "564533740ec57f1753b55eef2a5cdc40eaf1c9ae7914c25e66b8eb219372c429",
+        "compute_mc_metrics": "cf3f786d521c6b0a7d5883010dc4ab09640ba822144556097b66d46a988ffb15",
+        "EdgeClassifier": "bbf15b80aa96f07f469b33a90d67098d9817bdd7551e41e2a3b88ca3a1129d6e",
+        "run_one": "3c66432355f6c58ef113f9bc55474ea13e23f5d53286758723c6772d24ef26b7",
+        "main": "59bac8514e6712fba5f194b3650d6f8c0a2fdc50c43689e8b3f1ab1995e8bbdc"
+      }
+    }
+  },
+  "graphids": {
+    "binary": {
+      "values": {
+        "DEFAULT_CFG": {
+          "num_epochs": 100,
+          "patience": 30,
+          "learning_rate": 0.0001,
+          "weight_decay": 0.6,
+          "ae_weight_decay": 0.01,
+          "edim_out": 96,
+          "ae_embedding_dim": 64,
+          "num_heads": 4,
+          "num_layers": 1,
+          "dropout": 0.0,
+          "ae_dropout": 0.1,
+          "mask_ratio": 0.15,
+          "positional_encoding": "None",
+          "agg_type": "mean",
+          "window_size": 512,
+          "step_percent": 1.0,
+          "fanout": 32768,
+          "batch_size": 16384,
+          "ae_batch_size": 64,
+          "data_type": "benign",
+          "loader": "neighbor"
+        },
+        "OFFICIAL_CFG": {
+          "patience": 20,
+          "ae_weight_decay": 0.04,
+          "ae_embedding_dim": 48,
+          "dropout": 0.6,
+          "ae_dropout": 0.0,
+          "loader": "fullbatch"
+        },
+        "DATASET_CFG_OVERRIDES": {
+          "cic": {
+            "edim_out": 64,
+            "ae_embedding_dim": 32,
+            "dropout": 0.5,
+            "ae_dropout": 0.2
+          }
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot",
+          "cic",
+          "ton",
+          "unsw"
+        ],
+        "--seed": 42,
+        "--seeds": null,
+        "--device": null,
+        "--data-root": null,
+        "--profile": "adapted",
+        "--out-method": null,
+        "--loader": null,
+        "--dropout": null,
+        "--ae-dropout": null,
+        "--ae-embedding-dim": null,
+        "--ae-weight-decay": null,
+        "--patience": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "make_out_dir": "a9f010e204b57e19d505816304b9c870bc902edf6644ba2e4642b33950f78e82",
+        "make_full_edge_loader": "6ed25b34671b4d363c80503ed98ac7336bf26d56a4916cfddecf0be5e04ea5dc",
+        "run_one": "821dedcc40fe640dd18001a7057a049758eb4555de8c0ce8dccd6df0532a975d",
+        "main": "1ad0e1bd1f23745d172d82e167376ab83d7c1849483328c3147d7559b1f5cd0f"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "P1_HP": {
+          "num_epochs": 100,
+          "patience": 20,
+          "learning_rate": 1.1e-05,
+          "weight_decay": 0.6,
+          "ae_weight_decay": 0.045,
+          "edim_out": 72,
+          "ae_embedding_dim": 48,
+          "num_heads": 4,
+          "num_layers": 1,
+          "window_size": 512,
+          "dropout": 0.75,
+          "ae_dropout": 0.0,
+          "positional_encoding": false,
+          "agg_type": "mean",
+          "mask_ratio": 0.15,
+          "step_percent": 1.0,
+          "batch_size": 32768,
+          "ae_batch_size": 64
+        },
+        "P2_HP": {
+          "clf_lr": 0.001,
+          "clf_epochs": 200,
+          "clf_patience": 30,
+          "clf_batch": 4096,
+          "focal_gamma": 2.0,
+          "e2e_epochs": 30,
+          "e2e_lr_clf": 0.0005,
+          "e2e_lr_enc": 5e-06,
+          "e2e_patience": 10
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "_build_static_graphs": "55c363001a05754df4c7372c1a894a0865f8e0998a38ca30f76ea3b303427634",
+        "_make_loader": "fc3b79e6e8ffa876dbc04c0cff798e32b554b1a8ee0ee88139ffe7d6893c536b",
+        "_filter_benign": "2fa8a8fb5ab3f71eec05f9a41b4ce88cc028077cba49dba6e17761eacb0bc38e",
+        "_make_model": "b60710acf295af8cf51f722f00ec531d97584bbfc7571e4065af169cb4ea9e68",
+        "_collect_mae_errors": "2a526c33e07deb3115219fe9ecd78d9fcd77ab7a745da944c85cc632ded2680c",
+        "collect_encoder_embeddings": "b78958867f645e10983f87aa02039937038811dd6814f4d8d7fba8e998d34afa",
+        "run_phase1": "488507600e23f7bf76434c1775b5589083d856bd6f48b61bc1fda7cb5ba96d57",
+        "FocalLoss": "bb0a5e306a616ac863719484bd169a9f0a671ec145b5e730cdb78517b0f998a0",
+        "EdgeClassifier": "5c683872d44dfbe31ce14655da41f54429acc9947a06b5917c13c55e0d0de520",
+        "run_phase2": "4ab6a67a155645596b6ae94a6c65672f38372c869f20ed294a25c51711c827b4",
+        "run_phase2b": "3e689d16ff2d06ce91d3222ec67d7215bf347b58fa0669132747f85620f622ff",
+        "run_one": "3c94bf06a4ed0b5fc42c0c3244fbb8c3ec125a353aa5c7c94cc6f1c031602921",
+        "main": "137666cbbf63b29718cbdc5cd12e48f1a0710101ace0a994ee425bc0be2d48bf"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "SEEDS": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ],
+        "BENIGN_CLS": 0,
+        "N_CLS": 7,
+        "P1_HP": {
+          "num_epochs": 100,
+          "patience": 20,
+          "learning_rate": 1.1e-05,
+          "weight_decay": 0.6,
+          "ae_weight_decay": 0.04573136485742748,
+          "edim_out": 72,
+          "ae_embedding_dim": 48,
+          "num_heads": 4,
+          "num_layers": 1,
+          "window_size": 512,
+          "dropout": 0.75,
+          "ae_dropout": 0.0,
+          "positional_encoding": false,
+          "agg_type": "mean",
+          "mask_ratio": 0.15,
+          "step_percent": 1.0,
+          "fanout": 32768,
+          "batch_size": 32768,
+          "ae_batch_size": 64
+        },
+        "P2_HP": {
+          "clf_lr": 0.001,
+          "clf_epochs": 500,
+          "clf_patience": 80,
+          "clf_batch": 4096,
+          "focal_gamma": 2.0,
+          "n_restarts": 1,
+          "collapse_check_ep": 9999,
+          "collapse_thr": 0.0
+        },
+        "P2B_HP": {
+          "e2e_epochs": 40,
+          "e2e_lr_clf": 0.0005,
+          "e2e_lr_enc": 5e-06,
+          "e2e_patience": 15
+        }
+      },
+      "cli": {
+        "--device": null,
+        "--data-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "_build_graphs": "e1e8cfa81a682e08ab831815940960896c53b73e32edfa3cbd1d018ea9add9ab",
+        "get_static_graphs": "777c1901940de9e7928f62103e1478127bde9925b5ce00ce898c5c0072550674",
+        "make_loader": "305902ca367daeecd6af66382494af5e37eee2192c390e0473dd9bc111b98a12",
+        "filter_benign": "ca464245ff22e9e7530bfc26be432c45329eb18e885ffdaaa7c8fe99c3bc387c",
+        "compute_mc_metrics": "cf3f786d521c6b0a7d5883010dc4ab09640ba822144556097b66d46a988ffb15",
+        "make_model_and_optimizer": "0fcd47010e92aea7fcc8342a5b56fb606d0f2196885d9a46afb625176055044f",
+        "run_phase1": "93c17abd4cd7dc600b5a9dd2c3cb5c1f6e4980d2f77419b206484929e9c92f3f",
+        "run_phase1_with_restarts": "397830a0e427c9cdf1ee4568f684190199adefc944fa509413a89b53cc1aa2b5",
+        "_collect_mae_errors": "4d5b7513ed22ee7aee34a761fd2c6a5432d926bc85a0e58ad3d4717ad6b8d074",
+        "collect_encoder_embeddings": "13963a6a7956026aaf445ffc3af2750ef82e3d7c2537be725bdceab09977ea53",
+        "EdgeClassifier": "5c683872d44dfbe31ce14655da41f54429acc9947a06b5917c13c55e0d0de520",
+        "FocalLoss": "bbf46d2f52df22cc962696066df19c00a4b97a309d760c1e27eba4e9ce9d384f",
+        "_build_cw": "443a14c84ca28c3575e3ded12b86428d7a884222bfff1503ff6e916dfc52a35d",
+        "run_phase2": "fbd6528db38ceb5fff4d125a94b6f32cc4ce0fd929cd7136e5f5001471b8280b",
+        "run_phase2b": "de154af1a0a6a5fa5893626f5efeb2700459aa8a787384824e0a0a262486e09d",
+        "run_seed": "b20f65585c0439fd7103f883edfcca2ac66103c17e7034a0d79be70b87572ccb",
+        "main": "710b06d8138a3a0b966a0a0bcc454581826b1a3ffd35fb0be5e8f49889ccd767"
+      }
+    }
+  },
+  "ssdcm": {
+    "binary": {
+      "values": {
+        "BENIGN_CLS": 0,
+        "CLASS_NAMES": [
+          "Benign",
+          "Attack"
+        ],
+        "NUM_CLASSES": 2,
+        "SSDCM_HP": {
+          "hid": 64,
+          "K": 4,
+          "lr": 0.001,
+          "reg": 0.0001,
+          "drop": 0.0,
+          "act": "prelu",
+          "epochs": 200,
+          "patience": 20,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--ssdcm-path": null,
+        "--head-input": "node_only",
+        "--edge-op": "concat",
+        "--node-feature-mode": "mean"
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "EdgeClassifier": "afffd29539c526c6a16a77ac31e8eb33c93c34bf37ab21dc555a94fab1e43b31",
+        "build_edge_features": "0ddfd32c6ef8628850aea6fd73088b4af0cb7d6cd0197cbde29f73ae17a7a2d3",
+        "run_one": "8813d1749b349e31e416cbaaeefb4db3580e32332bdbf248fb776bdf3c534946",
+        "main": "100f0d414983faf629672d948a2c32b42350532cbf209bbdb0a3a2ac012004d0"
+      }
+    },
+    "multiclass": {
+      "values": {
+        "SSDCM_HP": {
+          "hid": 64,
+          "K": 4,
+          "lr": 0.001,
+          "reg": 0.0001,
+          "drop": 0.0,
+          "act": "prelu",
+          "epochs": 200,
+          "patience": 20,
+          "clf_lr": 0.0005,
+          "clf_epochs": 100,
+          "clf_patience": 15,
+          "batch": 4096
+        }
+      },
+      "cli": {
+        "--datasets": [
+          "bot_v2",
+          "ton_v2",
+          "bot_v3",
+          "cic_v3",
+          "ton_v3",
+          "unsw_v3"
+        ],
+        "--seeds": [
+          42,
+          43,
+          47,
+          45,
+          46
+        ],
+        "--device": null,
+        "--data-root": null,
+        "--ssdcm-path": null,
+        "--head-input": "node_only",
+        "--edge-op": "concat",
+        "--node-feature-mode": "mean",
+        "--clf-loss": "ce",
+        "--focal-gamma": 2.0,
+        "--class-weight-power": 1.0
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "EdgeClassifier": "8420cc283bf3fea65bb18bb0f67ef08d94572ac7b89d466d073ffce47ede9fb7",
+        "build_edge_features": "0ddfd32c6ef8628850aea6fd73088b4af0cb7d6cd0197cbde29f73ae17a7a2d3",
+        "make_class_weights": "96332f96df2e28155a3a589d453ae1a11129f945eadf814b9ac601cf376a28eb",
+        "balanced_batch_indices": "b65ab6b28b02aa7e93e546e58b7e06fbc5cb570557a80228675f1307137deaef",
+        "FocalLoss": "c304cda887f489f91641b11b6d0dff08f1ca75eb43454a1fa6439f9705933c1e",
+        "run_one": "d804790cca1ee0724748e0640fb8f709fd5b3010529e6272b8c4206928996d73",
+        "main": "fc78afd30d03dc37a90b8f26dfbf522b8fdf83548df8c8c253f383608be29c4e"
+      }
+    },
+    "cse_multiclass": {
+      "values": {
+        "NUM_CLASSES": 7,
+        "CLASS_NAMES": [
+          "Benign",
+          "Bot",
+          "BruteForce",
+          "WebAttack",
+          "DoS",
+          "DDoS",
+          "Infiltration"
+        ],
+        "BENIGN_CLS": 0
+      },
+      "cli": {
+        "--seed": 42,
+        "--epochs": 1000,
+        "--clf_epochs": 50,
+        "--hid": 64,
+        "--K": 4,
+        "--lr": 0.0005,
+        "--clf_lr": 0.001,
+        "--reg": 0.0001,
+        "--drop": 0.5,
+        "--patience": 50,
+        "--batch": 4096,
+        "--act": "prelu",
+        "--data-path": null
+      },
+      "calculations": {
+        "set_seed": "9598a1786ef00a89b0359c8dabb0432b26a36157b5084063e441f05dc3601f32",
+        "sp_to_torch": "db653b3b1d5574823809e4c2a95e7b10effd531812be6bda195c2fb23f834672",
+        "normalize_adj": "da220bbdcb31fa4f9243434e8838934d74ee8b2e051b82f7a7634db37c2ac8e5",
+        "load_dids": "23a2efe54201032a7823ae2aa219d18fcc74c9f5a409199c0168e2954ce24e7b",
+        "SSDCMModel": "b7b73eff98d9206e68a9ee71db9bc0f9c54c1c66799dba0485f88d8437e9fa96",
+        "EdgeClassifier": "3699fb20bce460ffb1dec047746b0e6821cc9c1abe069be11a6d5c34c4976b54",
+        "compute_mc_metrics": "ace01f6a92c1800bc20967e124306ee798bbedeed08ed60d3797ca8cb020c8b5",
+        "main": "d6111600fcea517628f128bdedde336991ed94458aad9cdb61e4d2f1990322df"
+      }
+    }
+  },
+  "analyze": {
+    "audit": {
+      "values": {},
+      "cli": {
+        "--results-dir": "results",
+        "--dataset": "v2/bot",
+        "--out": null
+      },
+      "calculations": {
+        "finite": "edf58e1d6a102ad35b6c04432cb9f1df6b6b66438105684081eb3dad25005d7b",
+        "fmt_mean_std": "255b469d9d41736d3789fbe4ed3c648b8c301b0a6ba44f0148bafd13fec885e5",
+        "get_score_for_binary": "736295dfc3b0c7ef26e89bb7210f975e2f1019d81c43057cfa9bc0bf1501f69a",
+        "safe_auc": "693357891baceecde103b0bd87dd3a34b249a8145c7d1f00e79e9f863538a61e",
+        "safe_ap": "921464a46e22b6b644da0a677502c89a5a144e6629dcbfca8c9d66608fe1b3af",
+        "binary_metrics": "b8219c625c6085bdbb36fd97f41233c493f1d23ef1b852f302c1d27829b93169",
+        "multiclass_metrics": "2a653821bdb584e021ffc6c3e56218225fc2655a4abadf63d61f80819d546bf9",
+        "load_run": "5978810b2d011708b6dfe53d50548bee2a13ca8cdfcb457be23c1619e8f4983c",
+        "collect": "9e857081d7381a181e02ba8655a52d0888c18296de5ca45d42707d0fb2a3ceec",
+        "print_table": "15ab6e35a12e2e9ebe06edff0b5d9129506a65cc0d28c48eaa4d52967d0f222a",
+        "audit_our_auprc": "79c917dd3361686ec7d974a41881901a637e12cd32cff901aac6adbeead28c19",
+        "write_markdown": "775baa21fce32a2d01670eb8a647d4886d3c755c11339b836a3d2abdb1946ff8",
+        "main": "4d8b75b00f201d1613299149b5e8fb4dba4b7d76cfb427d4779fdbea78c5a8a7"
+      }
+    },
+    "latex": {
+      "values": {},
+      "cli": {
+        "--min-runs": 1
+      },
+      "calculations": {
+        "latex_escape": "73f3db4083257ad62415dbee0829bf7d457d886a8a3c2ca92f0d6d4ea48bc18c",
+        "to_float": "aeec14cbd49293f02edce186804b2a34e7840d1451c8b74de030126af273aa4a",
+        "fmt_mean_std": "9aafca523fb141f24c06b5c8ac5a1ea58121109e49c9a252ffa41e1b06440f16",
+        "is_multiclass_method": "8e2812ed9b96dc01e4fe421846f6837e08bf963c6d71c8a8c434b58dff085825",
+        "display_method": "681d20276711ec5834ceac4c1356e0208d45b99757138287ca17a5098b0bad71",
+        "dataset_key": "9e5d75fd8b03ea235f1fbfbd4fac2d65c14a0eb426d1589d463421c9ee71bda8",
+        "display_dataset": "c37213820d2dfcde95bb17fb8dc7dffd3df1ad7fe21e5705b5f5b04b8fc44c06",
+        "load_summary": "90b80d27032b7b675ddec5fd72cd92665f7f88fc79d934e28d2d058492135d6d",
+        "sort_rows": "6cf9e2482d6a3be11349e1a175f2d9f706fe24902fcc1e05687b6ee1aca9b8d6",
+        "make_table": "e170110503ebb1b8c0c683819e20860352c25d6b1f0af394912f24d07e2bfaf3",
+        "write_per_dataset": "80a6082815b2ab2604bf5586543125899c6b64b181eeb150bd65250e03ec4e6d",
+        "main": "440dc22cc28773d509c3d9de3cd507b2c1330b9a5e931adee9f9a8a874ad2b9b"
+      }
+    },
+    "postprocess": {
+      "values": {},
+      "cli": {
+        "--out-dir": null,
+        "--exclude-seeds": [
+          "999"
+        ]
+      },
+      "calculations": {
+        "finite": "7ffa97abaa07d43dcc0796377a6960c6ad9e16a9a59f615e9824b857a220edff",
+        "mean": "848498c6ec17e97f900cf1dd4ac87a54a82ce3cb69a4415b28ab57451df36ac5",
+        "std": "4e2078ff4589bf4edb8dc1d83c160fcc0eab2bb599687d516fa327ce8ca14257",
+        "get_metric": "b3da39aa0c5c911ddf1ffd8a2a17f8b38b98ca0ebd0d310f1cd2f921f7d63160",
+        "load_prediction_embeddings": "20ece634147e53802ab2379f205df59f0470ca393a29e4d60bd5ce6e05a4c5b3",
+        "compute_embedding_separability": "76c55cdc47eb18a31e22c0b2180e81978f727c430e9b082a23c667a92b28f61e",
+        "compute_fisher_ratio_from_predictions": "90d6a5b844f11a94ed008b087f55f38ed2f4b252e92cb906805c3ac37a0ca6a2",
+        "normalize_dataset_key": "e635071f937c86d7fc9a0a4e1aeab775a2a2fa9a4b03cab784ef24c8544dda22",
+        "parse_result_path": "419d36234c0fad8d24a7177cacd20ad1ea63e77b54bc70c90bb9d56b876f2bce",
+        "load_rows": "4000f7f58e6f93bee8c9406339e06acd2d23aa7ec658dbec1e222dd03c564583",
+        "aggregate": "acb6aa4fc065e71a50e255f69863d5830a598a092d1a9708899be448d3dcf3c0",
+        "fmt": "a1379b29753ee3e5323cdee336dd2a0ac19d59c1b1184d33725895c66e1a1e69",
+        "write_csv": "c9164e7df7af43616c68533097e11abe7b829e1cd8e96a3eab1c3409446ba41b",
+        "write_markdown": "bac9615c041d6d9f9e72e854e9aaa59a3bc1ae614b52fd8706e02a69203bf2ec",
+        "main": "b7ba219cd9584742a94767dbf579229d6a9104eb5f3287a9c0a588de4455d75a"
+      }
+    },
+    "postprocess_mc": {
+      "values": {},
+      "cli": {
+        "--results-dir": null
+      },
+      "calculations": {
+        "_load_json": "aec9e1938c2956f62012a1372314cf9f98323861434870466ac13e2c5710a868",
+        "_safe_cm": "0946d1593bdcdfd601658d83712cc04f781d183500159b5ba0d9aa1a54d78b53",
+        "_plot_cm": "da2068287129dbb369d94b3ab7f84c109fee0c6c71dce58bb386cfed7c6cfa19",
+        "_clf_report_csv": "1e4f70528e29bb7fedfc4c395ebe06c457235dc0be65e9b1f3b5234c04bf0e69",
+        "_summary_row": "50222deeb4009134d80cb7230f4392a7066f79fda17b8864e667aa3c0b4dd9a7",
+        "_embedding_metrics": "9467b8b8ee0bac7b90817eb633086eb8443ac25d1bdbf3915a9794257daed9c8",
+        "is_mc_dir": "56101c25f96bc1077db613f0bf2672949aeb5c74e669a39140007052436b2a1a",
+        "process_all": "c11d95d18045f93320616fab1fc38f74ef394d08efa686de2297a92ca6921c1e",
+        "main": "f0431226f1051a28551b461630ccbd392790c63544635e0a00eff168fb7c21de"
+      }
+    }
+  }
+}

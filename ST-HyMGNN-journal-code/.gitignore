@@ -22,3 +22,9 @@ __pycache__/
 .env
 .venv/
 venv/
+external/
+data/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

@@ -1,0 +1,1478 @@
+{
+  "seeds": [
+    42,
+    43,
+    47,
+    45,
+    46
+  ],
+  "experiments": {
+    "sthymgnn.multiclass.bot_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "bot_v2",
+        "--profile",
+        "default",
+        "--out-method",
+        "our_supcon_mc",
+        "--hidden",
+        "128",
+        "--pretrain-epochs",
+        "60",
+        "--pretrain-patience",
+        "18",
+        "--temperature",
+        "0.2",
+        "--hard-neg-topk",
+        "512",
+        "--max-supcon-n",
+        "3000",
+        "--head-epochs",
+        "100",
+        "--head-patience",
+        "20",
+        "--head-lr",
+        "0.0005"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.bot_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "bot"
+      ],
+      "seed_option": "--seed",
+      "verification": "required",
+      "pipeline": "binary_v2"
+    },
+    "dids.binary.bot_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.bot_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.bot_v2": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "bot_v2",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.bot_v2": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "bot_v2",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.binary.bot_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "bot"
+      ],
+      "pipeline": "binary"
+    },
+    "graphids.multiclass.bot_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.bot_v2": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.bot_v2": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.bot_v2": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.bot_v2": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.bot_v2": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.bot_v2": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.bot_v2": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.bot_v2": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.bot_v2": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.bot_v2": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "bot_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.multiclass.cse_v2": {
+      "runner": "sthymgnn",
+      "args": [],
+      "data_root": false,
+      "data_file": "dids_td/NF-CSE-CIC-IDS2018-v2_grouped7.pt",
+      "verification": "required",
+      "pipeline": "cse_multiclass"
+    },
+    "sthymgnn.binary.cse_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "cic"
+      ],
+      "seed_option": "--seed",
+      "verification": "required",
+      "pipeline": "binary_v2"
+    },
+    "dids.binary.cse_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "cse"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.cse_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "cse"
+      ],
+      "verification": "required",
+      "verification_note": "Confirm the seven-class grouped stream and held-out event IDs before using this historical group-A runner.",
+      "pipeline": "multiclass"
+    },
+    "dlgnn.multiclass.cse_v2": {
+      "runner": "dlgnn",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seeds",
+      "device": true,
+      "pipeline": "cse_multiclass"
+    },
+    "graphids.binary.cse_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "cic"
+      ],
+      "pipeline": "binary"
+    },
+    "graphids.multiclass.cse_v2": {
+      "runner": "graphids",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seeds",
+      "device": true,
+      "data_file": "dids_td/NF-CSE-CIC-IDS2018-v2_grouped7.pt",
+      "pipeline": "cse_multiclass"
+    },
+    "euler.multiclass.cse_v2": {
+      "runner": "euler",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seeds",
+      "device": true,
+      "data_file": "dids_td/NF-CSE-CIC-IDS2018-v2_grouped7.pt",
+      "pipeline": "cse_multiclass"
+    },
+    "dmgi.multiclass.cse_v2": {
+      "runner": "dmgi",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seed",
+      "device": false,
+      "data_file": "dids_td/NF-CSE-CIC-IDS2018-v2_grouped7.pt",
+      "pipeline": "cse_multiclass"
+    },
+    "ssdcm.multiclass.cse_v2": {
+      "runner": "ssdcm",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seed",
+      "device": false,
+      "data_file": "dids_td/NF-CSE-CIC-IDS2018-v2_grouped7.pt",
+      "pipeline": "cse_multiclass"
+    },
+    "eresgat.multiclass.cse_v2": {
+      "runner": "eresgat",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seed",
+      "device": false,
+      "pipeline": "cse_multiclass"
+    },
+    "egraphsage.multiclass.cse_v2": {
+      "runner": "egraphsage",
+      "args": [],
+      "data_root": false,
+      "seed_option": "--seed",
+      "device": false,
+      "pipeline": "cse_multiclass"
+    },
+    "sthymgnn.multiclass.ton_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "ton_v2",
+        "--profile",
+        "strong_mc",
+        "--out-method",
+        "our_supcon_mc_flowhead",
+        "--hidden",
+        "192",
+        "--pretrain-epochs",
+        "90",
+        "--pretrain-patience",
+        "25",
+        "--temperature",
+        "0.18",
+        "--hard-neg-topk",
+        "1024",
+        "--max-supcon-n",
+        "6000",
+        "--binary-supcon-mix",
+        "0.0",
+        "--confusion-pairs",
+        "",
+        "--confusion-loss-weight",
+        "0.0",
+        "--confusion-margin",
+        "0.15",
+        "--confusion-max-per-class",
+        "512",
+        "--encoder-finetune-epochs",
+        "0",
+        "--encoder-finetune-lr",
+        "0.0001",
+        "--encoder-finetune-max-edges",
+        "3000",
+        "--prototype-refine-epochs",
+        "0",
+        "--prototype-refine-lr",
+        "8e-05",
+        "--prototype-temperature",
+        "0.2",
+        "--prototype-max-edges",
+        "3000",
+        "--prototype-confusion-weight",
+        "0.2",
+        "--prototype-confusion-margin",
+        "0.1",
+        "--head-epochs",
+        "180",
+        "--head-patience",
+        "35",
+        "--head-lr",
+        "0.0003",
+        "--class-weight-power",
+        "0.35",
+        "--head-layers",
+        "2",
+        "--head-hidden-mult",
+        "1.0",
+        "--head-dropout",
+        "0.15",
+        "--label-smoothing",
+        "0.02",
+        "--head-loss",
+        "ce",
+        "--focal-gamma",
+        "1.5",
+        "--val-metric",
+        "macro_weighted",
+        "--calibrate-bias",
+        "--calib-metric",
+        "macro_weighted",
+        "--calib-step",
+        "0.25",
+        "--calib-rounds",
+        "6",
+        "--head-mode",
+        "flat",
+        "--head-use-flow-features"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.ton_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "ton"
+      ],
+      "seed_option": "--seed",
+      "verification": "required",
+      "pipeline": "binary_v2"
+    },
+    "dids.binary.ton_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.ton_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.ton_v2": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "ton_v2",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.ton_v2": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "ton_v2",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.binary.ton_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "ton"
+      ],
+      "pipeline": "binary"
+    },
+    "graphids.multiclass.ton_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.ton_v2": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.ton_v2": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.ton_v2": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.ton_v2": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.ton_v2": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.ton_v2": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.ton_v2": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.ton_v2": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.ton_v2": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.ton_v2": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "ton_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.multiclass.unsw_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "verification": "required",
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.unsw_v2": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "unsw"
+      ],
+      "seed_option": "--seed",
+      "verification": "required",
+      "pipeline": "binary_v2"
+    },
+    "dids.binary.unsw_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.unsw_v2": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.unsw_v2": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "unsw_v2",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.unsw_v2": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "unsw_v2",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.binary.unsw_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "unsw"
+      ],
+      "pipeline": "binary"
+    },
+    "graphids.multiclass.unsw_v2": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.unsw_v2": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.unsw_v2": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.unsw_v2": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.unsw_v2": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.unsw_v2": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.unsw_v2": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.unsw_v2": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.unsw_v2": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.unsw_v2": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.unsw_v2": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "unsw_v2"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.multiclass.bot_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "bot_v3",
+        "--profile",
+        "strong_mc",
+        "--out-method",
+        "our_supcon_mc_flowhead",
+        "--hidden",
+        "192",
+        "--pretrain-epochs",
+        "90",
+        "--pretrain-patience",
+        "25",
+        "--temperature",
+        "0.18",
+        "--hard-neg-topk",
+        "1024",
+        "--max-supcon-n",
+        "6000",
+        "--binary-supcon-mix",
+        "0.0",
+        "--confusion-pairs",
+        "",
+        "--confusion-loss-weight",
+        "0.0",
+        "--confusion-margin",
+        "0.15",
+        "--confusion-max-per-class",
+        "512",
+        "--encoder-finetune-epochs",
+        "0",
+        "--encoder-finetune-lr",
+        "0.0001",
+        "--encoder-finetune-max-edges",
+        "3000",
+        "--prototype-refine-epochs",
+        "0",
+        "--prototype-refine-lr",
+        "8e-05",
+        "--prototype-temperature",
+        "0.2",
+        "--prototype-max-edges",
+        "3000",
+        "--prototype-confusion-weight",
+        "0.2",
+        "--prototype-confusion-margin",
+        "0.1",
+        "--head-epochs",
+        "180",
+        "--head-patience",
+        "35",
+        "--head-lr",
+        "0.0003",
+        "--class-weight-power",
+        "0.35",
+        "--head-layers",
+        "2",
+        "--head-hidden-mult",
+        "1.0",
+        "--head-dropout",
+        "0.15",
+        "--label-smoothing",
+        "0.02",
+        "--head-loss",
+        "ce",
+        "--focal-gamma",
+        "1.5",
+        "--val-metric",
+        "macro_weighted",
+        "--calibrate-bias",
+        "--calib-metric",
+        "macro_weighted",
+        "--calib-step",
+        "0.25",
+        "--calib-rounds",
+        "6",
+        "--head-mode",
+        "flat",
+        "--head-use-flow-features"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.bot_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "bot"
+      ],
+      "seed_option": "--seeds",
+      "verification": "required",
+      "pipeline": "binary_v3"
+    },
+    "dids.binary.bot_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.bot_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.bot_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "bot_v3",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.bot_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "bot_v3",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.multiclass.bot_v3": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.bot_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.bot_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.bot_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.bot_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.bot_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.bot_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.bot_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.bot_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.bot_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.bot_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "bot_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.multiclass.cic_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "cic_v3",
+        "--profile",
+        "strong_mc",
+        "--out-method",
+        "our_supcon_mc_flowhead",
+        "--hidden",
+        "192",
+        "--pretrain-epochs",
+        "90",
+        "--pretrain-patience",
+        "25",
+        "--temperature",
+        "0.18",
+        "--hard-neg-topk",
+        "1024",
+        "--max-supcon-n",
+        "6000",
+        "--binary-supcon-mix",
+        "0.0",
+        "--confusion-pairs",
+        "",
+        "--confusion-loss-weight",
+        "0.0",
+        "--confusion-margin",
+        "0.15",
+        "--confusion-max-per-class",
+        "512",
+        "--encoder-finetune-epochs",
+        "0",
+        "--encoder-finetune-lr",
+        "0.0001",
+        "--encoder-finetune-max-edges",
+        "3000",
+        "--prototype-refine-epochs",
+        "0",
+        "--prototype-refine-lr",
+        "8e-05",
+        "--prototype-temperature",
+        "0.2",
+        "--prototype-max-edges",
+        "3000",
+        "--prototype-confusion-weight",
+        "0.2",
+        "--prototype-confusion-margin",
+        "0.1",
+        "--head-epochs",
+        "80",
+        "--head-patience",
+        "15",
+        "--head-lr",
+        "0.0003",
+        "--class-weight-power",
+        "0.35",
+        "--head-layers",
+        "2",
+        "--head-hidden-mult",
+        "1.0",
+        "--head-dropout",
+        "0.15",
+        "--label-smoothing",
+        "0.01",
+        "--head-loss",
+        "ce",
+        "--focal-gamma",
+        "1.5",
+        "--val-metric",
+        "macro_weighted",
+        "--calibrate-bias",
+        "--calib-metric",
+        "macro_weighted",
+        "--calib-step",
+        "0.25",
+        "--calib-rounds",
+        "6",
+        "--head-mode",
+        "flat",
+        "--head-use-flow-features"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.cic_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "cic"
+      ],
+      "seed_option": "--seeds",
+      "verification": "required",
+      "pipeline": "binary_v3"
+    },
+    "dids.binary.cic_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.cic_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.cic_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "cic_v3",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.cic_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "cic_v3",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.multiclass.cic_v3": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.cic_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.cic_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.cic_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.cic_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.cic_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.cic_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.cic_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.cic_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.cic_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.cic_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "cic_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.multiclass.ton_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "ton_v3",
+        "--profile",
+        "strong_mc",
+        "--out-method",
+        "our_supcon_mc_flowhead",
+        "--hidden",
+        "192",
+        "--pretrain-epochs",
+        "90",
+        "--pretrain-patience",
+        "25",
+        "--temperature",
+        "0.18",
+        "--hard-neg-topk",
+        "1024",
+        "--max-supcon-n",
+        "6000",
+        "--binary-supcon-mix",
+        "0.0",
+        "--confusion-pairs",
+        "",
+        "--confusion-loss-weight",
+        "0.0",
+        "--confusion-margin",
+        "0.15",
+        "--confusion-max-per-class",
+        "512",
+        "--encoder-finetune-epochs",
+        "0",
+        "--encoder-finetune-lr",
+        "0.0001",
+        "--encoder-finetune-max-edges",
+        "3000",
+        "--prototype-refine-epochs",
+        "0",
+        "--prototype-refine-lr",
+        "8e-05",
+        "--prototype-temperature",
+        "0.2",
+        "--prototype-max-edges",
+        "3000",
+        "--prototype-confusion-weight",
+        "0.2",
+        "--prototype-confusion-margin",
+        "0.1",
+        "--head-epochs",
+        "80",
+        "--head-patience",
+        "15",
+        "--head-lr",
+        "0.0003",
+        "--class-weight-power",
+        "0.35",
+        "--head-layers",
+        "2",
+        "--head-hidden-mult",
+        "1.0",
+        "--head-dropout",
+        "0.15",
+        "--label-smoothing",
+        "0.01",
+        "--head-loss",
+        "ce",
+        "--focal-gamma",
+        "1.5",
+        "--val-metric",
+        "macro_weighted",
+        "--calibrate-bias",
+        "--calib-metric",
+        "macro_weighted",
+        "--calib-step",
+        "0.25",
+        "--calib-rounds",
+        "6",
+        "--head-mode",
+        "flat",
+        "--head-use-flow-features"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.ton_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "ton"
+      ],
+      "seed_option": "--seeds",
+      "verification": "required",
+      "pipeline": "binary_v3"
+    },
+    "dids.binary.ton_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.ton_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.ton_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "ton_v3",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.ton_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "ton_v3",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.multiclass.ton_v3": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.ton_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.ton_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.ton_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.ton_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.ton_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.ton_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.ton_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.ton_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.ton_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.ton_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "ton_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.multiclass.unsw_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "unsw_v3",
+        "--profile",
+        "strong_mc",
+        "--out-method",
+        "our_supcon_mc_strong",
+        "--hidden",
+        "192",
+        "--pretrain-epochs",
+        "90",
+        "--pretrain-patience",
+        "25",
+        "--temperature",
+        "0.18",
+        "--hard-neg-topk",
+        "1024",
+        "--max-supcon-n",
+        "6000",
+        "--head-epochs",
+        "180",
+        "--head-patience",
+        "35",
+        "--head-lr",
+        "0.0003",
+        "--class-weight-power",
+        "0.75",
+        "--head-layers",
+        "2",
+        "--head-hidden-mult",
+        "1.0",
+        "--head-dropout",
+        "0.15",
+        "--label-smoothing",
+        "0.02"
+      ],
+      "pipeline": "multiclass"
+    },
+    "sthymgnn.binary.unsw_v3": {
+      "runner": "sthymgnn",
+      "args": [
+        "--datasets",
+        "unsw"
+      ],
+      "seed_option": "--seeds",
+      "verification": "required",
+      "pipeline": "binary_v3"
+    },
+    "dids.binary.unsw_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dids.multiclass.unsw_v3": {
+      "runner": "dids",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dlgnn.binary.unsw_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "unsw_v3",
+        "--supervised"
+      ],
+      "pipeline": "binary"
+    },
+    "dlgnn.multiclass.unsw_v3": {
+      "runner": "dlgnn",
+      "args": [
+        "--datasets",
+        "unsw_v3",
+        "--supervised"
+      ],
+      "pipeline": "multiclass"
+    },
+    "graphids.multiclass.unsw_v3": {
+      "runner": "graphids",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "euler.binary.unsw_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "euler.multiclass.unsw_v3": {
+      "runner": "euler",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "dmgi.binary.unsw_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "dmgi.multiclass.unsw_v3": {
+      "runner": "dmgi",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "ssdcm.binary.unsw_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "ssdcm.multiclass.unsw_v3": {
+      "runner": "ssdcm",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "eresgat.binary.unsw_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "eresgat.multiclass.unsw_v3": {
+      "runner": "eresgat",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    },
+    "egraphsage.binary.unsw_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "binary"
+    },
+    "egraphsage.multiclass.unsw_v3": {
+      "runner": "egraphsage",
+      "args": [
+        "--datasets",
+        "unsw_v3"
+      ],
+      "pipeline": "multiclass"
+    }
+  }
+}

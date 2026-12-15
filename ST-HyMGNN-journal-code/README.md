@@ -1,71 +1,52 @@
-# ST-HyMGNN Journal Code
+# ST-HyMGNN
 
-This repository contains the implementation used for the ST-HyMGNN journal experiments on NF-v2 and NF-v3 network-flow intrusion detection datasets. It includes the proposed model, reproduced baselines, metric computation, post-processing utilities, and compact SLURM templates for GPU execution.
+Implementation and evaluation code for **ST-HyMGNN**, a spatio-temporal graph learning framework for network intrusion detection.
 
-## Contents
+## Overview
 
-```text
-our_model/                 ST-HyMGNN architecture and SupCon-HNM objective
-adapt/                     Dataset adapters and graph transformations
-utils/                     Metrics and plotting helpers
-graphids/                  Lightweight GraphIDS components used by the wrapper
-run_our_supcon_v2.py       ST-HyMGNN binary NF-v2 runner
-run_our_supcon_v3.py       ST-HyMGNN binary NF-v3 runner
-run_our_supcon_mc_all.py   ST-HyMGNN multiclass runner
-run_*_all.py               Binary baseline runners
-run_*_mc_all.py            Multiclass baseline runners
-configs/                   Reproducibility notes and command recipes
-slurm/                     SLURM templates
-```
+ST-HyMGNN integrates complementary structural and temporal information to learn discriminative flow representations:
 
-Large artifacts are intentionally excluded: raw datasets, generated graph snapshots, checkpoints, logs, predictions, plots, and result archives.
+- **Dual-channel spatial encoding** captures physical-flow interactions and triangle-motif structure.
+- **Temporal Hierarchical Attention Memory (THAM)** combines node, link and motif-role histories through recency-aware attention.
+- **Geometry-aware contrastive learning** couples normalized flow embeddings with supervised contrastive learning and hard-negative mining.
 
-## Installation
+The framework supports binary and multiclass classification across eight NF-v2/NF-v3 dataset settings. The evaluation suite includes DIDS, DLGNN, GraphIDS, EULER, E-GraphSAGE, E-ResGAT, DMGI and SSDCM.
+
+## Setup
+
+Python 3.11+, PyTorch and PyTorch Geometric are required. Install a PyTorch build compatible with your CUDA environment, then run:
 
 ```bash
-python -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
+python -m pip install -e . --no-deps
 ```
 
-Install PyTorch and PyTorch Geometric versions compatible with the local CUDA driver before running GPU experiments.
+Dataset preparation, model versions and experiment profiles are described in [the reproducibility guide](docs/reproducibility.md). External baseline dependencies are listed in [the baseline guide](docs/baselines.md).
 
-## Reproducibility
-
-The experiments use chronological train/validation/test partitions with training-only preprocessing statistics and a fixed held-out test split for all reproduced methods. Method-specific graph transformations are applied only when required by the original baseline.
-
-Main seeds:
-
-```text
-42, 43, 47, 45, 46
-```
-
-See `configs/reproducibility.md` for dataset layout and metric definitions. See `configs/journal_commands.md` for commands used to reproduce the main tables.
-
-## Quick Start
+## Experiments
 
 ```bash
-DATA_ROOT=/path/to/data
-python run_our_supcon_mc_all.py \
-  --datasets bot_v2 cic_v3 ton_v3 \
-  --seeds 42 43 47 45 46 \
-  --device cuda \
-  --data-root "$DATA_ROOT"
+python run.py list
+python run.py train --method sthymgnn --task multiclass --dataset cic_v3 \
+  --data-root /path/to/data --seeds 42 43 47 45 46
 ```
 
-## Baselines
+Each method has one runner for binary and multiclass tasks; dataset settings are stored in `configs/`. Add `--dry-run` to inspect a configured command. Further training, persistent-memory and SLURM commands are provided in [the experiment guide](docs/commands.md).
 
-The release includes wrappers for DIDS, DLGNN, GraphIDS, EULER, E-GraphSAGE, E-ResGAT, DMGI, and SSDCM. Each wrapper evaluates the method on the same chronological partitions and writes metrics in the common `results/` format.
+```bash
+python -m runners.analyze aggregate --root results/v3/cic/our_supcon_mc_flowhead --task multiclass
+python -m unittest discover -s tests -v
+```
 
-## Output Format
-
-Each run writes:
+## Repository Structure
 
 ```text
-results/<version>/<dataset>/<method>/seed<seed>/
-  metrics.json
-  predictions.npz
-  plots/
+src/        Model, dataset adapters and evaluation utilities
+runners/    One binary/multiclass runner per method
+configs/    Dataset-specific experiment configurations
+slurm/      Cluster execution template
+tests/      Regression and protocol tests
+docs/       Reproducibility and baseline documentation
 ```
 
-`metrics.json` contains the values used by the journal tables. `predictions.npz` stores labels, predictions, scores, and embeddings when available for downstream figures.
+[Source code](https://github.com/KaoutharMerz/GNN-IDS-project/tree/journal/sthymgnn-release/ST-HyMGNN-journal-code)
